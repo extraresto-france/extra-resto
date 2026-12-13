@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17251f">
+  <title>ExtraResto — Les extras en restauration</title>
+  <style>
+    :root{--ink:#17251f;--muted:#69756f;--cream:#f6f4ee;--paper:#fffefa;--green:#315b45;--lime:#d9e7d6;--line:#e6e5dc;--orange:#d98245}
+    *{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+    header{background:var(--ink);color:white;padding:18px max(22px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:5}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:20px;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:12px;background:#d9e7d6;color:#17251f;display:grid;place-items:center;font-size:20px}
+    nav{display:flex;gap:8px;flex-wrap:wrap}nav button{border:0;background:transparent;color:#d9e2dc;padding:10px 13px;border-radius:10px;cursor:pointer;font:inherit}nav button.active,nav button:hover{background:#30483a;color:white}
+    .wrap{max-width:1180px;margin:auto;padding:30px 22px 60px}.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:22px;align-items:stretch;margin-bottom:26px}
+    .hero-main{background:var(--green);color:white;border-radius:22px;padding:34px;position:relative;overflow:hidden}.hero-main:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff25;border-radius:50%;right:-80px;top:-95px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 70px #ffffff08}
+    .eyebrow{text-transform:uppercase;letter-spacing:1.7px;font-size:11px;font-weight:800;color:#d9e7d6}.hero h1{font-size:clamp(30px,4vw,47px);line-height:1.06;letter-spacing:-1.6px;max-width:650px;margin:12px 0}.hero p{color:#e1e9e3;max-width:580px;margin:0 0 22px}
+    .hero-side{background:#e8e9df;border-radius:22px;padding:25px;display:flex;flex-direction:column;justify-content:space-between}.hero-side strong{font-size:23px;line-height:1.15;display:block;margin:10px 0}.hero-side p{color:var(--muted);margin:0}
+    .btn{border:0;border-radius:11px;background:var(--ink);color:white;padding:12px 17px;font-weight:750;cursor:pointer;font:inherit}.btn.light{background:#fff;color:var(--ink)}.btn.outline{background:transparent;color:var(--green);border:1px solid #b9c9bb}.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:26px 0 15px;flex-wrap:wrap}.toolbar h2{margin:0;font-size:24px;letter-spacing:-.6px}.filters{display:flex;gap:9px;flex-wrap:wrap}.filters input,.filters select,.field input,.field select,.field textarea{border:1px solid var(--line);background:var(--paper);padding:11px 12px;border-radius:10px;font:inherit;color:var(--ink);min-width:145px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:18px;display:flex;flex-direction:column;gap:12px;min-height:230px}.card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.tag{background:var(--lime);color:#315b45;border-radius:30px;padding:5px 10px;font-size:11px;font-weight:800}.tag.orange{background:#f8e6d7;color:#975224}.card h3{margin:0;font-size:18px;line-height:1.2}.meta{color:var(--muted);font-size:13px}.pay{font-weight:850;font-size:19px}.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:10px}.small{font-size:12px;color:var(--muted)}.empty{padding:35px;text-align:center;background:var(--paper);border:1px dashed #c9cec5;border-radius:16px;color:var(--muted);grid-column:1/-1}
+    .panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:22px}.panel h2{margin:0 0 6px;font-size:23px}.panel>p{margin:0 0 20px;color:var(--muted)}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:13px;font-weight:750}.field input,.field select,.field textarea{width:100%}.field.full{grid-column:1/-1}.field textarea{min-height:90px;resize:vertical}.form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+    .notice{font-size:12px;color:var(--muted);margin-top:12px}.hidden{display:none!important}.tabs{display:flex;gap:8px;margin:12px 0 20px}.tabs button{border:1px solid var(--line);background:var(--paper);padding:9px 13px;border-radius:10px;cursor:pointer}.tabs button.active{background:var(--ink);color:white}
+    footer{border-top:1px solid var(--line);padding:20px 22px;text-align:center;color:var(--muted);font-size:12px}
+    @media(max-width:850px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}header{align-items:flex-start;flex-direction:column}}
+    @media(max-width:560px){.wrap{padding:20px 14px 40px}.hero-main{padding:25px}.grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.toolbar{align-items:flex-start}.filters{width:100%}.filters input,.filters select{flex:1;min-width:0}nav{width:100%}nav button{padding:8px 10px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">✦</div> ExtraResto</div>
+  <nav>
+    <button class="active" data-view="missions">Les extras</button>
+    <button data-view="publish">Publier une mission</button>
+    <button data-view="about">Comment ça marche</button>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-main">
+      <div class="eyebrow">La rencontre entre professionnels</div>
+      <h1>Les bons renforts.<br>Au bon moment.</h1>
+      <p>Une plateforme simple pour mettre en relation les établissements de restauration et les professionnels disponibles pour des extras.</p>
+      <button class="btn light" onclick="showView('publish')">+ Publier une mission</button>
+    </div>
+    <aside class="hero-side">
+      <div><div class="eyebrow" style="color:#55745d">ExtraResto — prototype</div><strong>Un service pensé pour les réalités du terrain.</strong><p>Service, cuisine, plonge, traiteur et événementiel : trouvez un renfort ou proposez vos disponibilités.</p></div>
+      <div style="margin-top:20px"><span class="tag">Démo interactive</span></div>
+    </aside>
+  </section>
+
+  <section id="missionsView">
+    <div class="toolbar"><h2>Missions disponibles</h2><div class="filters">
+      <input id="search" placeholder="Ville, poste, établissement…" aria-label="Rechercher">
+      <select id="jobFilter"><option value="">Tous les postes</option><option>Cuisine</option><option>Service</option><option>Plonge</option><option>Traiteur</option><option>Bar</option></select>
+      <select id="contractFilter"><option value="">Toutes les dates</option><option>Ce soir</option><option>Cette semaine</option><option>Week-end</option></select>
+    </div></div>
+    <div class="grid" id="missionGrid"></div>
+  </section>
+
+  <section id="publishView" class="panel hidden">
+    <h2>Publier une mission</h2><p>Décrivez le renfort recherché. Les informations sont enregistrées localement dans cette démonstration.</p>
+    <form id="missionForm">
+      <div class="form-grid">
+        <div class="field"><label>Établissement</label><input name="place" required placeholder="Ex. Restaurant Le Jardin"></div>
+        <div class="field"><label>Ville</label><input name="city" required placeholder="Ex. Metz"></div>
+        <div class="field"><label>Poste recherché</label><select name="job" required><option value="">Choisir…</option><option>Cuisine</option><option>Service</option><option>Plonge</option><option>Traiteur</option><option>Bar</option></select></div>
+        <div class="field"><label>Date / période</label><select name="date" required><option>Ce soir</option><option>Cette semaine</option><option>Week-end</option><option>Date à convenir</option></select></div>
+        <div class="field"><label>Horaires</label><input name="hours" required placeholder="Ex. 18h00 – 23h30"></div>
+        <div class="field"><label>Rémunération (€ / heure)</label><input name="pay" type="number" min="0" step=".5" required placeholder="Ex. 14"></div>
+        <div class="field full"><label>Description / compétences souhaitées</label><textarea name="details" placeholder="Expérience souhaitée, tenue, repas fourni…"></textarea></div>
+      </div>
+      <div class="form-actions"><button type="button" class="btn outline" onclick="showView('missions')">Annuler</button><button class="btn" type="submit">Publier la mission</button></div>
+    </form>
+    <div class="notice">Prototype : aucune annonce n'est publiée sur Internet et aucun compte utilisateur n'est créé.</div>
+  </section>
+
+  <section id="aboutView" class="panel hidden">
+    <h2>Comment ça marche ?</h2><p>Le principe : rapprocher rapidement les établissements qui ont besoin d'un renfort et les personnes disponibles pour travailler en extra.</p>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+      <article><span class="tag">01 · Établissement</span><h3 style="margin-top:12px">Publier un besoin</h3><p class="meta">Indiquez le poste, la date, les horaires, le lieu et la rémunération proposée.</p></article>
+      <article><span class="tag">02 · Candidat</span><h3 style="margin-top:12px">Trouver une mission</h3><p class="meta">Parcourez les offres et identifiez celles qui correspondent à vos disponibilités.</p></article>
+      <article><span class="tag">03 · Mise en relation</span><h3 style="margin-top:12px">Échanger et confirmer</h3><p class="meta">Contactez-vous pour valider les détails et les conditions de la mission.</p></article>
+    </div>
+    <p class="notice">Avant une mise en production, il faudra ajouter les comptes, la messagerie, la gestion des candidatures, une base de données et les vérifications juridiques liées au travail en extra.</p>
+  </section>
+</main>
+<footer>ExtraResto · Prototype v0.1 · Démonstration — données stockées uniquement dans ce navigateur</footer>
+<script>
+const initial = [
+ {id:1,place:"Le Bistrot des Halles",city:"Metz",job:"Cuisine",date:"Ce soir",hours:"18h30 – 23h00",pay:15,details:"Mise en place, envoi chaud. Expérience en brasserie appréciée."},
+ {id:2,place:"Maison des Saveurs",city:"Montigny-lès-Metz",job:"Service",date:"Week-end",hours:"11h00 – 15h00",pay:13.5,details:"Service au plateau et accueil des clients. Équipe dynamique."},
+ {id:3,place:"L'Atelier Traiteur",city:"Woippy",job:"Traiteur",date:"Cette semaine",hours:"08h00 – 16h00",pay:14,details:"Préparation de pièces cocktail et aide au conditionnement."},
+ {id:4,place:"Hôtel du Centre",city:"Metz",job:"Plonge",date:"Ce soir",hours:"19h00 – 00h00",pay:12.5,details:"Poste en plonge batterie et vaisselle. Repas fourni."},
+ {id:5,place:"La Table Lorraine",city:"Thionville",job:"Cuisine",date:"Week-end",hours:"17h00 – 23h30",pay:15,details:"Renfort au poste entrées. Bonne organisation demandée."},
+ {id:6,place:"Événementiel Moselle",city:"Marly",job:"Service",date:"Cette semaine",hours:"16h00 – 22h00",pay:14,details:"Cocktail d'entreprise : dressage, service boissons et débarrassage."}
+];
+let missions = [...initial];
+const $ = s => document.querySelector(s);
+function showView(view){
+  ["missions","publish","about"].forEach(v=>$("#"+v+"View").classList.toggle("hidden",v!==view));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+function render(){
+ const q=$("#search").value.toLowerCase(), job=$("#jobFilter").value, date=$("#contractFilter").value;
+ const found=missions.filter(m=>(!q||[m.place,m.city,m.job].join(" ").toLowerCase().includes(q))&&(!job||m.job===job)&&(!date||m.date===date));
+ $("#missionGrid").innerHTML=found.length?found.map(m=>`<article class="card">
+   <div class="card-top"><span class="tag">${m.job}</span><span class="tag orange">${m.date}</span></div>
+   <div><h3>${escapeHtml(m.place)}</h3><div class="meta">⌖ ${escapeHtml(m.city)} · ${escapeHtml(m.hours)}</div></div>
+   <div class="meta">${escapeHtml(m.details||"Informations complémentaires à convenir avec l'établissement.")}</div>
+   <div class="card-foot"><div><div class="pay">${Number(m.pay).toLocaleString("fr-FR",{maximumFractionDigits:2})} €<span class="small"> / heure</span></div></div><button class="btn" onclick="contact(${m.id})">Ça m'intéresse</button></div>
+ </article>`).join(""):'<div class="empty">Aucune mission ne correspond à votre recherche. Essayez d’autres filtres.</div>';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function contact(id){const m=missions.find(x=>x.id===id);alert("Intérêt simulé pour : "+m.place+".\nDans la prochaine version, cette action permettra d'envoyer une candidature et de contacter l'établissement.");}
+["search","jobFilter","contractFilter"].forEach(id=>$("#"+id).addEventListener("input",render));
+$("#missionForm").addEventListener("submit",e=>{
+ e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());
+ missions.unshift({id:Date.now(),...d,pay:Number(d.pay)});
+ e.target.reset();render();showView("missions");alert("Mission ajoutée à la démonstration !");
+});
+render();
+</script>
+</body>
+</html>
