@@ -1,126 +1,240 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17251f">
-  <title>ExtraResto — Les extras en restauration</title>
-  <style>
-    :root{--ink:#17251f;--muted:#69756f;--cream:#f6f4ee;--paper:#fffefa;--green:#315b45;--lime:#d9e7d6;--line:#e6e5dc;--orange:#d98245}
-    *{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-    header{background:var(--ink);color:white;padding:18px max(22px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:5}
-    .brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:20px;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:12px;background:#d9e7d6;color:#17251f;display:grid;place-items:center;font-size:20px}
-    nav{display:flex;gap:8px;flex-wrap:wrap}nav button{border:0;background:transparent;color:#d9e2dc;padding:10px 13px;border-radius:10px;cursor:pointer;font:inherit}nav button.active,nav button:hover{background:#30483a;color:white}
-    .wrap{max-width:1180px;margin:auto;padding:30px 22px 60px}.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:22px;align-items:stretch;margin-bottom:26px}
-    .hero-main{background:var(--green);color:white;border-radius:22px;padding:34px;position:relative;overflow:hidden}.hero-main:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff25;border-radius:50%;right:-80px;top:-95px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 70px #ffffff08}
-    .eyebrow{text-transform:uppercase;letter-spacing:1.7px;font-size:11px;font-weight:800;color:#d9e7d6}.hero h1{font-size:clamp(30px,4vw,47px);line-height:1.06;letter-spacing:-1.6px;max-width:650px;margin:12px 0}.hero p{color:#e1e9e3;max-width:580px;margin:0 0 22px}
-    .hero-side{background:#e8e9df;border-radius:22px;padding:25px;display:flex;flex-direction:column;justify-content:space-between}.hero-side strong{font-size:23px;line-height:1.15;display:block;margin:10px 0}.hero-side p{color:var(--muted);margin:0}
-    .btn{border:0;border-radius:11px;background:var(--ink);color:white;padding:12px 17px;font-weight:750;cursor:pointer;font:inherit}.btn.light{background:#fff;color:var(--ink)}.btn.outline{background:transparent;color:var(--green);border:1px solid #b9c9bb}.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
-    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:26px 0 15px;flex-wrap:wrap}.toolbar h2{margin:0;font-size:24px;letter-spacing:-.6px}.filters{display:flex;gap:9px;flex-wrap:wrap}.filters input,.filters select,.field input,.field select,.field textarea{border:1px solid var(--line);background:var(--paper);padding:11px 12px;border-radius:10px;font:inherit;color:var(--ink);min-width:145px}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:18px;display:flex;flex-direction:column;gap:12px;min-height:230px}.card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.tag{background:var(--lime);color:#315b45;border-radius:30px;padding:5px 10px;font-size:11px;font-weight:800}.tag.orange{background:#f8e6d7;color:#975224}.card h3{margin:0;font-size:18px;line-height:1.2}.meta{color:var(--muted);font-size:13px}.pay{font-weight:850;font-size:19px}.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:10px}.small{font-size:12px;color:var(--muted)}.empty{padding:35px;text-align:center;background:var(--paper);border:1px dashed #c9cec5;border-radius:16px;color:var(--muted);grid-column:1/-1}
-    .panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:22px}.panel h2{margin:0 0 6px;font-size:23px}.panel>p{margin:0 0 20px;color:var(--muted)}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:13px;font-weight:750}.field input,.field select,.field textarea{width:100%}.field.full{grid-column:1/-1}.field textarea{min-height:90px;resize:vertical}.form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
-    .notice{font-size:12px;color:var(--muted);margin-top:12px}.hidden{display:none!important}.tabs{display:flex;gap:8px;margin:12px 0 20px}.tabs button{border:1px solid var(--line);background:var(--paper);padding:9px 13px;border-radius:10px;cursor:pointer}.tabs button.active{background:var(--ink);color:white}
-    footer{border-top:1px solid var(--line);padding:20px 22px;text-align:center;color:var(--muted);font-size:12px}
-    @media(max-width:850px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}header{align-items:flex-start;flex-direction:column}}
-    @media(max-width:560px){.wrap{padding:20px 14px 40px}.hero-main{padding:25px}.grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.toolbar{align-items:flex-start}.filters{width:100%}.filters input,.filters select{flex:1;min-width:0}nav{width:100%}nav button{padding:8px 10px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17251f">
+<title>ExtraResto — Trouvez votre prochain extra</title>
+<style>
+:root{--ink:#17251f;--green:#315b45;--mint:#dce9dc;--cream:#f6f5ef;--paper:#fffefa;--muted:#6b756e;--line:#e6e7df;--orange:#f4e3d4;--red:#a43b32}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 3px 18px #17251f18}
+.head{max-width:1180px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-size:21px;font-weight:850;letter-spacing:-.7px;display:flex;align-items:center;gap:10px}.mark{width:37px;height:37px;border-radius:12px;background:var(--mint);color:var(--ink);display:grid;place-items:center}
+nav{display:flex;gap:5px;flex-wrap:wrap}nav button,.navbtn{border:0;background:transparent;color:#e5eee7;padding:9px 12px;border-radius:9px;font:inherit;cursor:pointer}nav button.active,nav button:hover,.navbtn:hover{background:#30483a}
+.wrap{max-width:1180px;margin:auto;padding:26px 22px 60px}.hero{background:var(--green);color:white;padding:34px;border-radius:22px;display:flex;align-items:center;justify-content:space-between;gap:22px;margin-bottom:25px}.hero h1{font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-1.5px;margin:10px 0}.hero p{color:#e0e9e2;max-width:640px;margin:0}.eyebrow{text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:800;color:#dce9dc}
+.btn{border:0;border-radius:10px;background:var(--ink);color:white;padding:11px 16px;font:inherit;font-weight:750;cursor:pointer}.btn:hover{filter:brightness(1.12)}.btn.light{background:white;color:var(--ink)}.btn.secondary{background:#e8eee8;color:var(--ink)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 14px}.bar h2{margin:0;font-size:24px;letter-spacing:-.6px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters input,.filters select,.field input,.field select,.field textarea{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}.filters input{min-width:220px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card,.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:18px}.card{display:flex;flex-direction:column;gap:11px;min-height:220px}.tag{display:inline-block;background:var(--mint);color:var(--green);font-size:11px;font-weight:800;border-radius:30px;padding:5px 9px}.tag.orange{background:var(--orange);color:#8a5129}.card h3{margin:0;font-size:18px}.muted{color:var(--muted);font-size:13px}.pay{font-size:19px;font-weight:850}.cardfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}.panel{margin-top:20px}.panel h2{margin:0 0 5px;font-size:23px}.panel>p{margin:0 0 17px;color:var(--muted)}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:13px;font-weight:750}.field input,.field select,.field textarea{width:100%}.field textarea{min-height:85px;resize:vertical}.full{grid-column:1/-1}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}.hidden{display:none!important}.notice{padding:12px 14px;border-radius:11px;background:#edf2eb;color:#405748;font-size:13px;margin:12px 0}.error{background:#fbeceb;color:var(--red)}.success{background:#edf5eb;color:#315b45}.authgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pill{font-size:12px;color:var(--muted)}footer{text-align:center;border-top:1px solid var(--line);padding:22px;color:var(--muted);font-size:12px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{align-items:flex-start;flex-direction:column}.authgrid{grid-template-columns:1fr}}
+@media(max-width:560px){.head{align-items:flex-start;flex-direction:column;padding:12px 15px}.wrap{padding:18px 14px 42px}.grid,.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.filters{width:100%}.filters input,.filters select{min-width:0;flex:1}.hero{padding:25px}.hero .btn{width:100%}nav{width:100%}nav button{padding:8px 9px}}
+</style>
 </head>
 <body>
-<header>
-  <div class="brand"><div class="logo">✦</div> ExtraResto</div>
-  <nav>
-    <button class="active" data-view="missions">Les extras</button>
-    <button data-view="publish">Publier une mission</button>
-    <button data-view="about">Comment ça marche</button>
-  </nav>
-</header>
+<header><div class="head">
+ <div class="brand"><span class="mark">✦</span> ExtraResto</div>
+ <nav>
+  <button class="active" data-view="missions">Les extras</button>
+  <button data-view="auth" id="authNav">Connexion</button>
+  <button data-view="dashboard" id="dashNav" class="hidden">Mon espace</button>
+ </nav>
+</div></header>
 <main class="wrap">
-  <section class="hero">
-    <div class="hero-main">
-      <div class="eyebrow">La rencontre entre professionnels</div>
-      <h1>Les bons renforts.<br>Au bon moment.</h1>
-      <p>Une plateforme simple pour mettre en relation les établissements de restauration et les professionnels disponibles pour des extras.</p>
-      <button class="btn light" onclick="showView('publish')">+ Publier une mission</button>
-    </div>
-    <aside class="hero-side">
-      <div><div class="eyebrow" style="color:#55745d">ExtraResto — prototype</div><strong>Un service pensé pour les réalités du terrain.</strong><p>Service, cuisine, plonge, traiteur et événementiel : trouvez un renfort ou proposez vos disponibilités.</p></div>
-      <div style="margin-top:20px"><span class="tag">Démo interactive</span></div>
-    </aside>
-  </section>
+<section class="hero">
+ <div><div class="eyebrow">La rencontre entre professionnels</div><h1>Les bons renforts.<br>Au bon moment.</h1><p>Consultez librement les missions en restauration. Créez un compte pour publier une offre ou candidater.</p></div>
+ <button class="btn light" onclick="showView('auth')">Créer mon compte</button>
+</section>
+<section id="missionsView">
+ <div class="bar"><h2>Missions disponibles</h2><div class="filters">
+  <input id="search" placeholder="Ville, poste, établissement…">
+  <select id="jobFilter"><option value="">Tous les métiers</option><option>Cuisine</option><option>Service</option><option>Plonge</option><option>Traiteur</option><option>Bar</option><option>Réception</option></select>
+ </div></div>
+ <div id="status" class="notice hidden"></div>
+ <div id="missionGrid" class="grid"><div class="notice">Chargement des missions…</div></div>
+</section>
 
-  <section id="missionsView">
-    <div class="toolbar"><h2>Missions disponibles</h2><div class="filters">
-      <input id="search" placeholder="Ville, poste, établissement…" aria-label="Rechercher">
-      <select id="jobFilter"><option value="">Tous les postes</option><option>Cuisine</option><option>Service</option><option>Plonge</option><option>Traiteur</option><option>Bar</option></select>
-      <select id="contractFilter"><option value="">Toutes les dates</option><option>Ce soir</option><option>Cette semaine</option><option>Week-end</option></select>
-    </div></div>
-    <div class="grid" id="missionGrid"></div>
-  </section>
+<section id="authView" class="panel hidden">
+ <h2>Bienvenue sur ExtraResto</h2><p>Créez un compte candidat ou établissement, ou connectez-vous.</p>
+ <div class="authgrid">
+  <form id="signupForm" class="card">
+   <h3>Créer un compte</h3>
+   <div class="field"><label>Nom et prénom / contact</label><input name="full_name" required maxlength="100"></div>
+   <div class="field"><label>Adresse e-mail</label><input name="email" type="email" required></div>
+   <div class="field"><label>Mot de passe (8 caractères minimum)</label><input name="password" type="password" minlength="8" required></div>
+   <div class="field"><label>Type de compte</label><select name="role"><option value="candidate">Je recherche des extras</option><option value="establishment">Je recrute des extras</option></select></div>
+   <button class="btn" type="submit">Créer mon compte</button>
+  </form>
+  <form id="loginForm" class="card">
+   <h3>Déjà inscrit ?</h3>
+   <div class="field"><label>Adresse e-mail</label><input name="email" type="email" required></div>
+   <div class="field"><label>Mot de passe</label><input name="password" type="password" required></div>
+   <button class="btn" type="submit">Se connecter</button>
+   <p class="muted">Selon les réglages Supabase, une confirmation par e-mail peut être demandée après l'inscription.</p>
+  </form>
+ </div>
+ <div id="authMessage" class="notice hidden"></div>
+</section>
 
-  <section id="publishView" class="panel hidden">
-    <h2>Publier une mission</h2><p>Décrivez le renfort recherché. Les informations sont enregistrées localement dans cette démonstration.</p>
-    <form id="missionForm">
-      <div class="form-grid">
-        <div class="field"><label>Établissement</label><input name="place" required placeholder="Ex. Restaurant Le Jardin"></div>
-        <div class="field"><label>Ville</label><input name="city" required placeholder="Ex. Metz"></div>
-        <div class="field"><label>Poste recherché</label><select name="job" required><option value="">Choisir…</option><option>Cuisine</option><option>Service</option><option>Plonge</option><option>Traiteur</option><option>Bar</option></select></div>
-        <div class="field"><label>Date / période</label><select name="date" required><option>Ce soir</option><option>Cette semaine</option><option>Week-end</option><option>Date à convenir</option></select></div>
-        <div class="field"><label>Horaires</label><input name="hours" required placeholder="Ex. 18h00 – 23h30"></div>
-        <div class="field"><label>Rémunération (€ / heure)</label><input name="pay" type="number" min="0" step=".5" required placeholder="Ex. 14"></div>
-        <div class="field full"><label>Description / compétences souhaitées</label><textarea name="details" placeholder="Expérience souhaitée, tenue, repas fourni…"></textarea></div>
-      </div>
-      <div class="form-actions"><button type="button" class="btn outline" onclick="showView('missions')">Annuler</button><button class="btn" type="submit">Publier la mission</button></div>
-    </form>
-    <div class="notice">Prototype : aucune annonce n'est publiée sur Internet et aucun compte utilisateur n'est créé.</div>
-  </section>
-
-  <section id="aboutView" class="panel hidden">
-    <h2>Comment ça marche ?</h2><p>Le principe : rapprocher rapidement les établissements qui ont besoin d'un renfort et les personnes disponibles pour travailler en extra.</p>
-    <div class="grid" style="grid-template-columns:repeat(3,1fr)">
-      <article><span class="tag">01 · Établissement</span><h3 style="margin-top:12px">Publier un besoin</h3><p class="meta">Indiquez le poste, la date, les horaires, le lieu et la rémunération proposée.</p></article>
-      <article><span class="tag">02 · Candidat</span><h3 style="margin-top:12px">Trouver une mission</h3><p class="meta">Parcourez les offres et identifiez celles qui correspondent à vos disponibilités.</p></article>
-      <article><span class="tag">03 · Mise en relation</span><h3 style="margin-top:12px">Échanger et confirmer</h3><p class="meta">Contactez-vous pour valider les détails et les conditions de la mission.</p></article>
-    </div>
-    <p class="notice">Avant une mise en production, il faudra ajouter les comptes, la messagerie, la gestion des candidatures, une base de données et les vérifications juridiques liées au travail en extra.</p>
-  </section>
+<section id="dashboardView" class="panel hidden">
+ <div class="bar"><div><h2>Mon espace</h2><div id="whoami" class="muted"></div></div><button id="logoutBtn" class="btn secondary">Déconnexion</button></div>
+ <div id="accountMessage" class="notice hidden"></div>
+ <div id="candidateSetup" class="card hidden">
+  <h3>Mon profil candidat</h3>
+  <form id="candidateForm" class="formgrid">
+   <div class="field"><label>Ville</label><input name="city" required></div>
+   <div class="field"><label>Expérience</label><input name="experience" placeholder="Ex. 3 ans en restauration"></div>
+   <div class="field full"><label>Présentation</label><textarea name="bio" placeholder="Parlez de votre expérience et de vos compétences"></textarea></div>
+   <div class="field full"><label>Métiers recherchés</label><input name="jobs" placeholder="Cuisine, Service, Traiteur…"></div>
+   <div class="actions full"><button class="btn" type="submit">Enregistrer mon profil</button></div>
+  </form>
+ </div>
+ <div id="establishmentSetup" class="card hidden">
+  <h3>Mon établissement</h3>
+  <form id="establishmentForm" class="formgrid">
+   <div class="field"><label>Nom de l'établissement</label><input name="name" required></div>
+   <div class="field"><label>Ville</label><input name="city" required></div>
+   <div class="field full"><label>Description</label><textarea name="description"></textarea></div>
+   <div class="actions full"><button class="btn" type="submit">Enregistrer l'établissement</button></div>
+  </form>
+ </div>
+ <div id="publishBox" class="card hidden" style="margin-top:15px">
+  <h3>Publier une mission</h3>
+  <form id="missionForm" class="formgrid">
+   <div class="field"><label>Intitulé</label><input name="title" required placeholder="Ex. Commis de cuisine en extra"></div>
+   <div class="field"><label>Métier</label><select name="job_type"><option>Cuisine</option><option>Service</option><option>Plonge</option><option>Traiteur</option><option>Bar</option><option>Réception</option></select></div>
+   <div class="field"><label>Ville</label><input name="city" required></div>
+   <div class="field"><label>Date</label><input name="work_date" type="date"></div>
+   <div class="field"><label>Horaires</label><input name="schedule" placeholder="18h00 – 23h00"></div>
+   <div class="field"><label>Rémunération horaire (€ brut)</label><input name="hourly_rate" type="number" min="0" step=".5" required></div>
+   <div class="field full"><label>Description</label><textarea name="description"></textarea></div>
+   <div class="actions full"><button class="btn" type="submit">Publier la mission</button></div>
+  </form>
+ </div>
+ <div id="myApplications" class="card hidden" style="margin-top:15px"><h3>Mes candidatures</h3><div id="applicationsList" class="muted">Chargement…</div></div>
+ <div id="myMissions" class="card hidden" style="margin-top:15px"><h3>Mes missions et candidatures reçues</h3><div id="myMissionsList" class="muted">Chargement…</div></div>
+</section>
 </main>
-<footer>ExtraResto · Prototype v0.1 · Démonstration — données stockées uniquement dans ce navigateur</footer>
+<footer>ExtraResto · Prototype connecté · Les annonces publiques sont consultables sans compte</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const initial = [
- {id:1,place:"Le Bistrot des Halles",city:"Metz",job:"Cuisine",date:"Ce soir",hours:"18h30 – 23h00",pay:15,details:"Mise en place, envoi chaud. Expérience en brasserie appréciée."},
- {id:2,place:"Maison des Saveurs",city:"Montigny-lès-Metz",job:"Service",date:"Week-end",hours:"11h00 – 15h00",pay:13.5,details:"Service au plateau et accueil des clients. Équipe dynamique."},
- {id:3,place:"L'Atelier Traiteur",city:"Woippy",job:"Traiteur",date:"Cette semaine",hours:"08h00 – 16h00",pay:14,details:"Préparation de pièces cocktail et aide au conditionnement."},
- {id:4,place:"Hôtel du Centre",city:"Metz",job:"Plonge",date:"Ce soir",hours:"19h00 – 00h00",pay:12.5,details:"Poste en plonge batterie et vaisselle. Repas fourni."},
- {id:5,place:"La Table Lorraine",city:"Thionville",job:"Cuisine",date:"Week-end",hours:"17h00 – 23h30",pay:15,details:"Renfort au poste entrées. Bonne organisation demandée."},
- {id:6,place:"Événementiel Moselle",city:"Marly",job:"Service",date:"Cette semaine",hours:"16h00 – 22h00",pay:14,details:"Cocktail d'entreprise : dressage, service boissons et débarrassage."}
-];
-let missions = [...initial];
+/* CONFIGURATION : remplacez la valeur ci-dessous par votre Publishable key Supabase.
+   Ne mettez JAMAIS une clé "secret" ou "service_role" dans ce fichier public. */
+const SUPABASE_URL = "https://acntetwymbbaaogpunzi.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_W5JRgUXaF1AyPlJgR-eEGQ_5DV_uqRj";
+const configured = SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_");
+const db = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+
 const $ = s => document.querySelector(s);
-function showView(view){
-  ["missions","publish","about"].forEach(v=>$("#"+v+"View").classList.toggle("hidden",v!==view));
-  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
-  window.scrollTo({top:0,behavior:"smooth"});
+let currentUser = null, currentProfile = null, myEstablishment = null;
+function showView(v){
+ ["missions","auth","dashboard"].forEach(x=>$("#"+x+"View").classList.toggle("hidden",x!==v));
+ document.querySelectorAll("nav button[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===v));
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
-function render(){
- const q=$("#search").value.toLowerCase(), job=$("#jobFilter").value, date=$("#contractFilter").value;
- const found=missions.filter(m=>(!q||[m.place,m.city,m.job].join(" ").toLowerCase().includes(q))&&(!job||m.job===job)&&(!date||m.date===date));
- $("#missionGrid").innerHTML=found.length?found.map(m=>`<article class="card">
-   <div class="card-top"><span class="tag">${m.job}</span><span class="tag orange">${m.date}</span></div>
-   <div><h3>${escapeHtml(m.place)}</h3><div class="meta">⌖ ${escapeHtml(m.city)} · ${escapeHtml(m.hours)}</div></div>
-   <div class="meta">${escapeHtml(m.details||"Informations complémentaires à convenir avec l'établissement.")}</div>
-   <div class="card-foot"><div><div class="pay">${Number(m.pay).toLocaleString("fr-FR",{maximumFractionDigits:2})} €<span class="small"> / heure</span></div></div><button class="btn" onclick="contact(${m.id})">Ça m'intéresse</button></div>
- </article>`).join(""):'<div class="empty">Aucune mission ne correspond à votre recherche. Essayez d’autres filtres.</div>';
+document.querySelectorAll("nav button[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+function msg(el,text,type=""){el.textContent=text;el.className="notice "+type;el.classList.remove("hidden")}
+function hide(el){el.classList.add("hidden")}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function money(n){return n==null?"Rémunération à convenir":Number(n).toLocaleString("fr-FR",{maximumFractionDigits:2})+" € / h"}
+async function loadMissions(){
+ const grid=$("#missionGrid");
+ if(!db){grid.innerHTML='<div class="notice error">Connexion Supabase non configurée : ajoutez votre clé publique dans le fichier index.html.</div>';return}
+ let query=db.from("missions").select("id,title,job_type,city,work_date,schedule,hourly_rate,description,establishments(name)").eq("status","published").order("created_at",{ascending:false});
+ const {data,error}=await query;
+ if(error){grid.innerHTML='<div class="notice error">Impossible de charger les annonces : '+esc(error.message)+'</div>';return}
+ renderMissions(data||[]);
 }
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function contact(id){const m=missions.find(x=>x.id===id);alert("Intérêt simulé pour : "+m.place+".\nDans la prochaine version, cette action permettra d'envoyer une candidature et de contacter l'établissement.");}
-["search","jobFilter","contractFilter"].forEach(id=>$("#"+id).addEventListener("input",render));
-$("#missionForm").addEventListener("submit",e=>{
- e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());
- missions.unshift({id:Date.now(),...d,pay:Number(d.pay)});
- e.target.reset();render();showView("missions");alert("Mission ajoutée à la démonstration !");
+let allMissions=[];
+function renderMissions(rows){
+ allMissions=rows;
+ const q=$("#search").value.trim().toLowerCase(), job=$("#jobFilter").value;
+ const filtered=rows.filter(m=>(!q||[m.title,m.city,m.job_type,m.establishments?.name].join(" ").toLowerCase().includes(q))&&(!job||m.job_type===job));
+ $("#missionGrid").innerHTML=filtered.length?filtered.map(m=>`<article class="card">
+ <div><span class="tag">${esc(m.job_type)}</span></div><div><h3>${esc(m.title)}</h3><div class="muted">${esc(m.establishments?.name||"Établissement")} · ${esc(m.city)}</div></div>
+ <div class="muted">${m.work_date?new Date(m.work_date+"T12:00:00").toLocaleDateString("fr-FR"):"Date à convenir"} · ${esc(m.schedule||"Horaires à convenir")}</div>
+ <div class="muted">${esc(m.description||"Informations à préciser avec l'établissement.")}</div>
+ <div class="cardfoot"><strong class="pay">${money(m.hourly_rate)}</strong><button class="btn" onclick="applyToMission('${m.id}')">Postuler</button></div></article>`).join(""):'<div class="notice">Aucune mission publiée pour le moment. Revenez bientôt !</div>';
+}
+$("#search").addEventListener("input",()=>renderMissions(allMissions));
+$("#jobFilter").addEventListener("change",()=>renderMissions(allMissions));
+
+$("#signupForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!db)return;
+ const f=Object.fromEntries(new FormData(e.target).entries());
+ const {data,error}=await db.auth.signUp({email:f.email,password:f.password,options:{data:{full_name:f.full_name,role:f.role}}});
+ if(error){msg($("#authMessage"),error.message,"error");return}
+ msg($("#authMessage"),data.session?"Compte créé. Vous pouvez compléter votre espace.":"Compte créé. Consultez votre boîte e-mail pour confirmer l'inscription, puis connectez-vous.","success");
+ e.target.reset();
+ if(data.session) await refreshSession();
 });
-render();
+$("#loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!db)return;
+ const f=Object.fromEntries(new FormData(e.target).entries());
+ const {error}=await db.auth.signInWithPassword({email:f.email,password:f.password});
+ if(error){msg($("#authMessage"),error.message,"error");return}
+ hide($("#authMessage"));await refreshSession();showView("dashboard");
+});
+$("#logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();currentUser=null;currentProfile=null;myEstablishment=null;$("#dashNav").classList.add("hidden");$("#authNav").classList.remove("hidden");showView("missions");});
+async function refreshSession(){
+ if(!db)return;
+ const {data:{user}}=await db.auth.getUser();currentUser=user;
+ if(!user){$("#dashNav").classList.add("hidden");$("#authNav").classList.remove("hidden");return}
+ $("#dashNav").classList.remove("hidden");$("#authNav").classList.add("hidden");
+ const {data:profile,error}=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();
+ if(error){msg($("#accountMessage"),error.message,"error");return}
+ currentProfile=profile;
+ $("#whoami").textContent=(profile?.full_name||user.email)+" · "+(profile?.role==="establishment"?"Établissement":"Candidat");
+ $("#candidateSetup").classList.toggle("hidden",profile?.role!=="candidate");
+ $("#establishmentSetup").classList.toggle("hidden",profile?.role!=="establishment");
+ $("#publishBox").classList.add("hidden");$("#myApplications").classList.toggle("hidden",profile?.role!=="candidate");
+ $("#myMissions").classList.toggle("hidden",profile?.role!=="establishment");
+ if(profile?.role==="candidate")await loadMyApplications();
+ if(profile?.role==="establishment")await loadMyEstablishment();
+}
+$("#candidateForm").addEventListener("submit",async e=>{
+ e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());
+ const row={id:currentUser.id,city:f.city,experience:f.experience,bio:f.bio,job_preferences:f.jobs.split(",").map(x=>x.trim()).filter(Boolean)};
+ const {error}=await db.from("candidate_profiles").upsert(row);
+ if(error){msg($("#accountMessage"),error.message,"error");return}
+ msg($("#accountMessage"),"Profil candidat enregistré.","success");
+});
+$("#establishmentForm").addEventListener("submit",async e=>{
+ e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());
+ const {data:existing}=await db.from("establishments").select("id").eq("owner_id",currentUser.id).maybeSingle();
+ let result;
+ if(existing) result=await db.from("establishments").update({name:f.name,city:f.city,description:f.description}).eq("id",existing.id).select().single();
+ else result=await db.from("establishments").insert({owner_id:currentUser.id,name:f.name,city:f.city,description:f.description}).select().single();
+ if(result.error){msg($("#accountMessage"),result.error.message,"error");return}
+ myEstablishment=result.data;$("#publishBox").classList.remove("hidden");msg($("#accountMessage"),"Établissement enregistré. Vous pouvez publier une mission.","success");
+});
+async function loadMyEstablishment(){
+ const {data,error}=await db.from("establishments").select("*").eq("owner_id",currentUser.id).maybeSingle();
+ if(error){msg($("#accountMessage"),error.message,"error");return}
+ myEstablishment=data;
+ if(data){$("#establishmentForm").elements.name.value=data.name;$("#establishmentForm").elements.city.value=data.city;$("#establishmentForm").elements.description.value=data.description||"";$("#publishBox").classList.remove("hidden");await loadMyMissions()}
+}
+$("#missionForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!myEstablishment){msg($("#accountMessage"),"Enregistrez d'abord votre établissement.","error");return}
+ const f=Object.fromEntries(new FormData(e.target).entries());
+ const row={establishment_id:myEstablishment.id,title:f.title,job_type:f.job_type,city:f.city,work_date:f.work_date||null,schedule:f.schedule,hourly_rate:Number(f.hourly_rate),description:f.description,status:"published"};
+ const {error}=await db.from("missions").insert(row);
+ if(error){msg($("#accountMessage"),error.message,"error");return}
+ e.target.reset();msg($("#accountMessage"),"Mission publiée et visible dans les annonces publiques.","success");await loadMissions();await loadMyMissions();
+});
+async function applyToMission(id){
+ if(!db){showView("auth");return}
+ const {data:{user}}=await db.auth.getUser();
+ if(!user){showView("auth");msg($("#authMessage"),"Connectez-vous ou créez un compte candidat pour postuler.");return}
+ const {data:profile}=await db.from("profiles").select("role").eq("id",user.id).maybeSingle();
+ if(profile?.role!=="candidate"){alert("Seuls les comptes candidats peuvent postuler.");return}
+ const message=prompt("Ajouter un court message à votre candidature (facultatif) :")||"";
+ const {error}=await db.from("applications").insert({mission_id:id,candidate_id:user.id,message});
+ if(error){alert(error.code==="23505"?"Vous avez déjà postulé à cette mission.":error.message);return}
+ alert("Votre candidature a été envoyée !");await loadMyApplications();
+}
+window.applyToMission=applyToMission;
+async function loadMyApplications(){
+ const {data,error}=await db.from("applications").select("id,status,message,missions(title,city,work_date)").eq("candidate_id",currentUser.id).order("created_at",{ascending:false});
+ if(error){$("#applicationsList").textContent=error.message;return}
+ $("#applicationsList").innerHTML=data?.length?data.map(a=>`<p><strong>${esc(a.missions?.title)}</strong> — ${esc(a.missions?.city)} · ${esc(a.status)}</p>`).join(""):"Vous n'avez pas encore envoyé de candidature.";
+}
+async function loadMyMissions(){
+ const {data,error}=await db.from("missions").select("id,title,city,applications(id,status,candidate_id,message)").eq("establishment_id",myEstablishment.id).order("created_at",{ascending:false});
+ if(error){$("#myMissionsList").textContent=error.message;return}
+ $("#myMissionsList").innerHTML=data?.length?data.map(m=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><strong>${esc(m.title)}</strong> · ${esc(m.city)}<div class="muted">${m.applications?.length||0} candidature(s)</div>${(m.applications||[]).map(a=>`<div class="muted">Candidat ${esc(a.candidate_id.slice(0,8))} · ${esc(a.status)} · ${esc(a.message||"Sans message")}</div>`).join("")}</div>`).join(""):"Vous n'avez pas encore publié de mission.";
+}
+if(db){db.auth.onAuthStateChange(()=>{refreshSession()});refreshSession();loadMissions();}
+else{$("#missionGrid").innerHTML='<div class="notice error">Configuration à terminer : ajoutez votre clé publique Supabase dans le code avant publication.</div>';}
 </script>
-</body>
-</html>
+</body></html>
