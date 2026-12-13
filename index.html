@@ -4,11 +4,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17251f">
 <title>ExtraResto — Les extras en restauration</title>
 <style>
-:root{--ink:#17251f;--green:#315b45;--mint:#dce9dc;--cream:#f6f5ef;--paper:#fffefa;--muted:#6b756e;--line:#e6e7df;--orange:#f4e3d4;--red:#a43b32}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 3px 18px #17251f18}.head{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;min-width:0}.brand-logo{width:46px;height:46px;flex:0 0 46px;display:block}.brand-copy{display:flex;flex-direction:column;line-height:1}.brand-name{font-size:25px;font-weight:900;letter-spacing:-.8px;white-space:nowrap}.brand-name .resto{color:#e8c66b}.brand-tagline{font-size:10px;font-weight:600;letter-spacing:.65px;color:#dce9dc;margin-top:5px;white-space:nowrap}.admin-role{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:4px 9px;border-radius:20px;background:#f3df9e;color:#49370c;font-size:11px;font-weight:850;letter-spacing:.45px;vertical-align:middle}nav{display:flex;gap:5px;flex-wrap:wrap}nav button{border:0;background:transparent;color:#e5eee7;padding:9px 12px;border-radius:9px;font:inherit;cursor:pointer}nav button.active,nav button:hover{background:#30483a}.wrap{max-width:1180px;margin:auto;padding:24px 20px 55px}.hero{background:var(--green);color:white;padding:32px;border-radius:22px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px}.hero h1{font-size:clamp(30px,4vw,45px);line-height:1.05;letter-spacing:-1.3px;margin:9px 0}.hero p{color:#e0e9e2;max-width:650px;margin:0}.eyebrow{text-transform:uppercase;letter-spacing:1.4px;font-size:11px;font-weight:800;color:#dce9dc}.btn{border:0;border-radius:10px;background:var(--ink);color:white;padding:11px 15px;font:inherit;font-weight:750;cursor:pointer}.btn:hover{filter:brightness(1.12)}.btn.light{background:white;color:var(--ink)}.btn.secondary{background:#e8eee8;color:var(--ink)}.btn.small{padding:7px 10px;font-size:13px}.btn:disabled{opacity:.5;cursor:not-allowed}.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 14px}.bar h2{margin:0;font-size:24px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters input,.filters select,.field input,.field select,.field textarea{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}.filters input{min-width:220px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card,.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:18px}.card{display:flex;flex-direction:column;gap:10px}.tag{display:inline-block;background:var(--mint);color:var(--green);font-size:11px;font-weight:800;border-radius:30px;padding:5px 9px}.tag.orange{background:var(--orange);color:#8a5129}.card h3{margin:0;font-size:18px}.muted{color:var(--muted);font-size:13px}.pay{font-size:19px;font-weight:850}.cardfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}.panel{margin-top:18px}.panel h2{margin:0 0 5px;font-size:23px}.panel>p{margin:0 0 16px;color:var(--muted)}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:13px;font-weight:750}.field input,.field select,.field textarea{width:100%}.field textarea{min-height:78px;resize:vertical}.full{grid-column:1/-1}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px;flex-wrap:wrap}.hidden{display:none!important}.notice{padding:11px 13px;border-radius:11px;background:#edf2eb;color:#405748;font-size:13px;margin:11px 0}.error{background:#fbeceb;color:var(--red)}.success{background:#edf5eb;color:#315b45}.authgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pill{font-size:12px;color:var(--muted)}footer{text-align:center;border-top:1px solid var(--line);padding:20px;color:var(--muted);font-size:12px}.profile-photo{width:112px;height:112px;object-fit:cover;border-radius:50%;border:3px solid var(--mint);background:#edf2eb}.photo-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.conversation{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#fff}.bubble{padding:9px 12px;border-radius:12px;background:#edf2eb;margin:7px 0;max-width:85%;overflow-wrap:anywhere}.bubble.mine{background:#dce9dc;margin-left:auto}.message-list{max-height:300px;overflow:auto;display:flex;flex-direction:column}.unread{background:#e5a56f;color:#17251f;border-radius:20px;padding:1px 7px;font-size:11px;font-weight:800}.candidate-line{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.candidate-line img{width:54px;height:54px;object-fit:cover;border-radius:50%;background:#edf2eb}.candidate-line .info{flex:1;min-width:0}.candidate-line p{margin:2px 0}.chat-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.chat-compose{display:flex;gap:8px;margin-top:10px}.chat-compose input{flex:1;min-width:0}.smallprint{font-size:12px;color:var(--muted)}
+:root{--ink:#17251f;--green:#315b45;--mint:#dce9dc;--cream:#f6f5ef;--paper:#fffefa;--muted:#6b756e;--line:#e6e7df;--orange:#f4e3d4;--red:#a43b32}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 3px 18px #17251f18}.head{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;min-width:0}.brand-logo{width:58px;height:58px;flex:0 0 58px;display:block;filter:drop-shadow(0 2px 3px #0003)}.brand-copy{display:flex;flex-direction:column;line-height:1}.brand-name{font-size:30px;font-weight:900;letter-spacing:-.8px;white-space:nowrap}.brand-name .resto{color:#e8c66b}.brand-tagline{font-size:11px;font-weight:600;letter-spacing:.65px;color:#dce9dc;margin-top:5px;white-space:nowrap}.admin-role{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:4px 9px;border-radius:20px;background:#f3df9e;color:#49370c;font-size:11px;font-weight:850;letter-spacing:.45px;vertical-align:middle}nav{display:flex;gap:5px;flex-wrap:wrap}nav button{border:0;background:transparent;color:#e5eee7;padding:9px 12px;border-radius:9px;font:inherit;cursor:pointer}nav button.active,nav button:hover{background:#30483a}.wrap{max-width:1180px;margin:auto;padding:24px 20px 55px}.hero{background:var(--green);color:white;padding:32px;border-radius:22px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px}.hero h1{font-size:clamp(30px,4vw,45px);line-height:1.05;letter-spacing:-1.3px;margin:9px 0}.hero p{color:#e0e9e2;max-width:650px;margin:0}.eyebrow{text-transform:uppercase;letter-spacing:1.4px;font-size:11px;font-weight:800;color:#dce9dc}.btn{border:0;border-radius:10px;background:var(--ink);color:white;padding:11px 15px;font:inherit;font-weight:750;cursor:pointer}.btn:hover{filter:brightness(1.12)}.btn.light{background:white;color:var(--ink)}.btn.secondary{background:#e8eee8;color:var(--ink)}.btn.small{padding:7px 10px;font-size:13px}.btn:disabled{opacity:.5;cursor:not-allowed}.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 14px}.bar h2{margin:0;font-size:24px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters input,.filters select,.field input,.field select,.field textarea{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}.filters input{min-width:220px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card,.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:18px}.card{display:flex;flex-direction:column;gap:10px}.tag{display:inline-block;background:var(--mint);color:var(--green);font-size:11px;font-weight:800;border-radius:30px;padding:5px 9px}.tag.orange{background:var(--orange);color:#8a5129}.card h3{margin:0;font-size:18px}.muted{color:var(--muted);font-size:13px}.pay{font-size:19px;font-weight:850}.cardfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}.panel{margin-top:18px}.panel h2{margin:0 0 5px;font-size:23px}.panel>p{margin:0 0 16px;color:var(--muted)}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:13px;font-weight:750}.field input,.field select,.field textarea{width:100%}.field textarea{min-height:78px;resize:vertical}.full{grid-column:1/-1}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px;flex-wrap:wrap}.hidden{display:none!important}.notice{padding:11px 13px;border-radius:11px;background:#edf2eb;color:#405748;font-size:13px;margin:11px 0}.error{background:#fbeceb;color:var(--red)}.success{background:#edf5eb;color:#315b45}.authgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pill{font-size:12px;color:var(--muted)}footer{text-align:center;border-top:1px solid var(--line);padding:20px;color:var(--muted);font-size:12px}.profile-photo{width:112px;height:112px;object-fit:cover;border-radius:50%;border:3px solid var(--mint);background:#edf2eb}.photo-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.conversation{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#fff}.bubble{padding:9px 12px;border-radius:12px;background:#edf2eb;margin:7px 0;max-width:85%;overflow-wrap:anywhere}.bubble.mine{background:#dce9dc;margin-left:auto}.message-list{max-height:300px;overflow:auto;display:flex;flex-direction:column}.unread{background:#e5a56f;color:#17251f;border-radius:20px;padding:1px 7px;font-size:11px;font-weight:800}.candidate-line{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.candidate-line img{width:54px;height:54px;object-fit:cover;border-radius:50%;background:#edf2eb}.candidate-line .info{flex:1;min-width:0}.candidate-line p{margin:2px 0}.chat-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.chat-compose{display:flex;gap:8px;margin-top:10px}.chat-compose input{flex:1;min-width:0}.smallprint{font-size:12px;color:var(--muted)}
 
-.admin-wrap{margin-top:18px}.admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.admin-stat{background:#edf2eb;border:1px solid var(--line);border-radius:12px;padding:13px}.admin-stat strong{display:block;font-size:23px}.admin-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:white}.admin-table{width:100%;border-collapse:collapse;min-width:650px}.admin-table th,.admin-table td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}.admin-table th{background:#f2f4ef;color:var(--muted);font-size:12px}.status-active{color:#315b45;font-weight:800}.status-suspended{color:#a43b32;font-weight:800}.admin-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.admin-toolbar input,.admin-toolbar select{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:white}.admin-toolbar input{min-width:220px}.admin-note{font-size:12px;color:var(--muted);margin-top:10px}
+.admin-wrap{margin-top:18px}.admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.admin-stat{background:#edf2eb;border:1px solid var(--line);border-radius:12px;padding:13px}.admin-stat strong{display:block;font-size:23px}.admin-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:white}.admin-table{width:100%;border-collapse:collapse;min-width:650px}.admin-table th,.admin-table td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}.admin-table th{background:#f2f4ef;color:var(--muted);font-size:12px}.status-active{color:#315b45;font-weight:800}.status-suspended{color:#a43b32;font-weight:800}.admin-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.admin-toolbar input,.admin-toolbar select{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:white}.admin-toolbar input{min-width:220px}.admin-note{font-size:12px;color:var(--muted);margin-top:10px}.admin-detail{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:start;margin-top:14px}.admin-detail img{width:104px;height:104px;object-fit:cover;border-radius:14px;border:2px solid var(--mint);background:#edf2eb}.admin-detail dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0}.admin-detail dl div{padding:9px;background:#f5f6f1;border-radius:9px;min-width:0}.admin-detail dt{font-size:11px;color:var(--muted);font-weight:700}.admin-detail dd{margin:2px 0 0;overflow-wrap:anywhere;font-weight:650}.admin-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.btn.danger{background:#a43b32;color:#fff}.admin-mission-count{font-size:13px;color:var(--muted);margin:8px 0}@media(max-width:560px){.admin-detail{grid-template-columns:1fr}.admin-detail dl{grid-template-columns:1fr}}
 @media(max-width:560px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-toolbar input{min-width:0;flex:1}}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{align-items:flex-start;flex-direction:column}.authgrid{grid-template-columns:1fr}}@media(max-width:560px){.brand-logo{width:40px;height:40px;flex-basis:40px}.brand-name{font-size:23px}.brand-tagline{font-size:9px}.head{align-items:flex-start;flex-direction:column;padding:11px 14px}.wrap{padding:17px 13px 40px}.grid,.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.filters{width:100%}.filters input,.filters select{min-width:0;flex:1}.hero{padding:23px}.hero .btn{width:100%}nav{width:100%}nav button{padding:8px 9px}.chat-compose{flex-direction:column}.profile-photo{width:90px;height:90px}}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{align-items:flex-start;flex-direction:column}.authgrid{grid-template-columns:1fr}}@media(max-width:560px){.brand-logo{width:48px;height:48px;flex-basis:48px}.brand-name{font-size:25px}.brand-tagline{font-size:9px}.head{align-items:flex-start;flex-direction:column;padding:11px 14px}.wrap{padding:17px 13px 40px}.grid,.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.filters{width:100%}.filters input,.filters select{min-width:0;flex:1}.hero{padding:23px}.hero .btn{width:100%}nav{width:100%}nav button{padding:8px 9px}.chat-compose{flex-direction:column}.profile-photo{width:90px;height:90px}}
 </style>
 </head>
 <body>
@@ -29,6 +29,10 @@
   </div>
   <div class="admin-toolbar"><input id="adminSearch" type="search" placeholder="Rechercher un nom ou un e-mail…"><select id="adminStatusFilter"><option value="">Tous les statuts</option><option value="active">Actifs</option><option value="suspended">Suspendus</option><option value="pending">En attente</option></select></div>
   <div id="adminAccounts" class="admin-table-wrap"><div class="notice">Chargement des comptes…</div></div>
+  <div class="bar" style="margin-top:26px"><div><h2>Gestion des annonces</h2><p class="muted">Consulter et supprimer les annonces publiées sur ExtraResto.</p></div><button id="refreshAdminMissionsBtn" class="btn secondary small" type="button">Actualiser les annonces</button></div>
+  <div id="adminMissionsMessage" class="notice hidden" role="status"></div>
+  <div id="adminMissions" class="admin-table-wrap"><div class="notice">Chargement des annonces…</div></div>
+  <div id="adminUserDetail" class="card hidden" aria-live="polite"><div class="chat-head"><h3 id="adminDetailTitle">Fiche utilisateur</h3><button id="closeAdminDetail" class="btn secondary small" type="button">Fermer</button></div><div id="adminDetailContent"></div></div>
   <p class="admin-note">Les actions sont exécutées côté serveur par les fonctions sécurisées Supabase. Un compte utilisateur ne peut pas s'attribuer lui-même les droits administrateur.</p>
 </div>
 
@@ -37,7 +41,7 @@
 <div id="publishBox" class="card hidden" style="margin-top:15px"><h3>Publier une mission</h3><form id="missionForm" class="formgrid"><div class="field"><label>Intitulé</label><input name="title" required placeholder="Ex. Commis de cuisine en extra"></div><div class="field"><label>Métier</label><select name="job_type"><option>Cuisine</option><option>Service</option><option>Plonge</option><option>Traiteur</option><option>Bar</option><option>Réception</option></select></div><div class="field"><label>Ville</label><input name="city" required></div><div class="field"><label>Date</label><input name="work_date" type="date"></div><div class="field"><label>Horaires</label><input name="schedule" placeholder="18h00 – 23h00"></div><div class="field"><label>Rémunération horaire (€ brut)</label><input name="hourly_rate" type="number" min="0" step=".5" required></div><div class="field full"><label>Description</label><textarea name="description"></textarea></div><div class="actions full"><button class="btn" type="submit">Publier la mission</button></div></form></div>
 <div id="myApplications" class="card hidden" style="margin-top:15px"><h3>Mes candidatures</h3><div id="applicationsList"></div></div><div id="myMissions" class="card hidden" style="margin-top:15px"><h3>Mes missions et candidatures reçues</h3><div id="myMissionsList"></div></div>
 <div id="messagesPanel" class="card hidden" style="margin-top:15px"><div class="chat-head"><h3>Messagerie</h3><span class="muted">Messages privés liés aux candidatures</span></div><div id="conversationList"></div><div id="chatBox" class="hidden"><div class="chat-head"><strong id="chatTitle">Conversation</strong><button class="btn secondary small" id="closeChat">Fermer</button></div><div id="messageList" class="message-list"></div><form id="messageForm" class="chat-compose"><input name="body" required maxlength="2000" placeholder="Écrire un message…"><button class="btn" type="submit">Envoyer</button></form></div></div>
-</section></main><footer>ExtraResto · Une plateforme simple pour les extras en restauration</footer>
+</section></main><footer>ExtraResto · Une plateforme simple pour les extras en restauration · Version 6</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 // Configuration Supabase : gardez votre clé sb_publishable_ actuelle ici. N'utilisez jamais une clé secret/service_role dans ce fichier public.
@@ -71,42 +75,102 @@ async function refreshUnread(){if(!currentUser)return;const {count,error}=await 
 // Administration : l'interface n'est affichée qu'au compte dont app_metadata.role vaut "admin".
 // Les droits réels sont également contrôlés par les fonctions RPC côté Supabase.
 let adminAccounts=[];
+let adminProfilesById={};
 function isAdmin(){return currentUser?.app_metadata?.role==="admin"}
 function accountStatusLabel(status){const s=String(status||"pending").toLowerCase();return s==="active"?"Actif":s==="suspended"?"Suspendu":s==="pending"?"En attente":s}
 function renderAdminAccounts(){
-  const q=($("#adminSearch")?.value||"").trim().toLowerCase();
-  const filter=$("#adminStatusFilter")?.value||"";
+  const q=($('#adminSearch')?.value||'').trim().toLowerCase();
+  const filter=$('#adminStatusFilter')?.value||'';
   const rows=adminAccounts.filter(a=>{
-    const name=[a.first_name,a.last_name,a.full_name,a.email].filter(Boolean).join(" ").toLowerCase();
-    const status=String(a.account_status||a.status||"pending").toLowerCase();
+    const uid=a.uid||a.user_id||a.id;
+    const extra=adminProfilesById[uid]||{};
+    const name=[a.first_name,a.last_name,a.full_name,extra.first_name,extra.last_name,extra.full_name,a.email].filter(Boolean).join(' ').toLowerCase();
+    const status=String(a.account_status||a.status||'pending').toLowerCase();
     return (!q||name.includes(q))&&(!filter||status===filter);
   });
-  $("#adminTotal").textContent=adminAccounts.length;
-  $("#adminActive").textContent=adminAccounts.filter(a=>String(a.account_status||a.status||"").toLowerCase()==="active").length;
-  $("#adminSuspended").textContent=adminAccounts.filter(a=>String(a.account_status||a.status||"").toLowerCase()==="suspended").length;
-  $("#adminPending").textContent=adminAccounts.filter(a=>String(a.account_status||a.status||"").toLowerCase()==="pending").length;
-  if(!rows.length){$("#adminAccounts").innerHTML='<div class="notice">Aucun compte correspondant.</div>';return}
-  $("#adminAccounts").innerHTML='<table class="admin-table"><thead><tr><th>Utilisateur</th><th>E-mail</th><th>Téléphone</th><th>Statut</th><th>Action</th></tr></thead><tbody>'+
-    rows.map(a=>{
-      const uid=a.uid||a.user_id||a.id;
-      const status=String(a.account_status||a.status||"pending").toLowerCase();
-      const label=accountStatusLabel(status);
-      const safeUid=esc(uid||"");
-      const action=status==="active"?"suspended":"active";
-      const actionLabel=status==="active"?"Suspendre":"Activer";
-      return `<tr><td><strong>${esc([a.first_name,a.last_name].filter(Boolean).join(" ")||a.full_name||"Utilisateur")}</strong></td><td>${esc(a.email||"—")}</td><td>${esc(a.phone||"—")}</td><td><span class="${status==="active"?"status-active":status==="suspended"?"status-suspended":""}">${esc(label)}</span></td><td>${uid?`<button class="btn secondary small" type="button" data-admin-uid="${safeUid}" data-admin-status="${action}">${actionLabel}</button>`:"—"}</td></tr>`;
-    }).join("")+'</tbody></table>';
-  $("#adminAccounts").querySelectorAll("[data-admin-uid]").forEach(btn=>btn.addEventListener("click",()=>changeAdminStatus(btn.dataset.adminUid,btn.dataset.adminStatus,btn)));
+  $('#adminTotal').textContent=adminAccounts.length;
+  $('#adminActive').textContent=adminAccounts.filter(a=>String(a.account_status||a.status||'').toLowerCase()==='active').length;
+  $('#adminSuspended').textContent=adminAccounts.filter(a=>String(a.account_status||a.status||'').toLowerCase()==='suspended').length;
+  $('#adminPending').textContent=adminAccounts.filter(a=>String(a.account_status||a.status||'pending').toLowerCase()==='pending').length;
+  if(!rows.length){$('#adminAccounts').innerHTML='<div class="notice">Aucun compte correspondant.</div>';return}
+  $('#adminAccounts').innerHTML='<table class="admin-table"><thead><tr><th>Utilisateur</th><th>E-mail</th><th>Téléphone</th><th>Statut</th><th>Actions</th></tr></thead><tbody>'+rows.map(a=>{
+    const uid=a.uid||a.user_id||a.id;
+    const extra=adminProfilesById[uid]||{};
+    const first=a.first_name||extra.first_name||'';
+    const last=a.last_name||extra.last_name||'';
+    const name=[first,last].filter(Boolean).join(' ')||a.full_name||extra.full_name||'Nom à compléter';
+    const phone=a.phone||extra.phone||'—';
+    const status=String(a.account_status||a.status||'pending').toLowerCase();
+    const label=accountStatusLabel(status);
+    const action=status==='active'?'suspended':'active';
+    const actionLabel=status==='active'?'Suspendre':status==='pending'?'Valider':'Réactiver';
+    return `<tr><td><strong>${esc(name)}</strong><div class="muted">${esc(extra.role==='candidate'?'Candidat':extra.role==='establishment'?'Établissement':'Compte')}</div></td><td>${esc(a.email||'—')}</td><td>${esc(phone)}</td><td><span class="${status==='active'?'status-active':status==='suspended'?'status-suspended':''}">${esc(label)}</span></td><td><div class="admin-actions"><button class="btn secondary small" type="button" data-admin-view="${esc(uid||'')}">Voir</button>${uid?(status==='pending'?`<button class="btn small" type="button" data-admin-uid="${esc(uid)}" data-admin-status="active">Valider</button><button class="btn secondary small" type="button" data-admin-uid="${esc(uid)}" data-admin-status="suspended">Refuser</button>`:`<button class="btn secondary small" type="button" data-admin-uid="${esc(uid)}" data-admin-status="${action}">${actionLabel}</button>`):''}</div></td></tr>`;
+  }).join('')+'</tbody></table>';
+  $('#adminAccounts').querySelectorAll('[data-admin-uid]').forEach(btn=>btn.addEventListener('click',()=>changeAdminStatus(btn.dataset.adminUid,btn.dataset.adminStatus,btn)));
+  $('#adminAccounts').querySelectorAll('[data-admin-view]').forEach(btn=>btn.addEventListener('click',()=>showAdminUserDetail(btn.dataset.adminView)));
+}
+async function loadAdminSupplementaryProfiles(){
+  adminProfilesById={};
+  // Lecture complémentaire facultative : si les règles RLS l'interdisent, le tableau principal reste opérationnel.
+  const {data:profiles,error}=await db.from('profiles').select('id,role,first_name,last_name,full_name,phone');
+  if(error)return;
+  (profiles||[]).forEach(p=>{adminProfilesById[p.id]={...p}});
+  const {data:candidates}=await db.from('candidate_profiles').select('id,city,experience,bio,job_preferences,photo_path');
+  (candidates||[]).forEach(p=>{adminProfilesById[p.id]={...(adminProfilesById[p.id]||{}),...p}});
+  const {data:establishments}=await db.from('establishments').select('owner_id,name,city,phone,description');
+  (establishments||[]).forEach(p=>{adminProfilesById[p.owner_id]={...(adminProfilesById[p.owner_id]||{}),establishment:p}});
+}
+async function showAdminUserDetail(uid){
+  if(!isAdmin())return;
+  const a=adminAccounts.find(x=>(x.uid||x.user_id||x.id)===uid);
+  if(!a)return;
+  const p=adminProfilesById[uid]||{};
+  const name=[a.first_name||p.first_name,a.last_name||p.last_name].filter(Boolean).join(' ')||a.full_name||p.full_name||'Utilisateur';
+  let photo='';
+  if(p.photo_path){const {data}=await db.storage.from('candidate-photos').createSignedUrl(p.photo_path,900);photo=data?.signedUrl||''}
+  const role=p.role==='candidate'?'Candidat':p.role==='establishment'?'Établissement':'Compte utilisateur';
+  const fields=[['Type de compte',role],['E-mail',a.email||'—'],['Téléphone',a.phone||p.phone||'—'],['Ville',p.city||p.establishment?.city||'—'],['Expérience',p.experience||'—'],['Métiers recherchés',Array.isArray(p.job_preferences)?p.job_preferences.join(', '):'—'],['Établissement',p.establishment?.name||'—'],['Présentation',p.bio||p.establishment?.description||'—']];
+  $('#adminDetailTitle').textContent=name;
+  $('#adminDetailContent').innerHTML=`<div class="admin-detail">${photo?`<img src="${esc(photo)}" alt="Photo de profil">`:'<div class="profile-photo" aria-label="Aucune photo"></div>'}<dl>${fields.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div><p class="admin-note">Les informations indisponibles ne sont pas exposées par les autorisations actuelles de la base.</p>`;
+  $('#adminUserDetail').classList.remove('hidden');
+  $('#adminUserDetail').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 async function loadAdminPanel(){
   if(!isAdmin())return;
   $("#adminPanel").classList.remove("hidden");
   $("#adminAccounts").innerHTML='<div class="notice">Chargement des comptes…</div>';
   const {data,error}=await db.rpc("admin_list_accounts");
-  if(error){msg($("#adminMessage"),"Impossible de charger les comptes : "+error.message,"error");$("#adminAccounts").innerHTML='<div class="notice error">Vérifie les droits de la fonction admin_list_accounts dans Supabase.</div>';return}
+  if(error){msg($("#adminMessage"),"Impossible de charger les comptes : "+error.message,"error");$("#adminAccounts").innerHTML='<div class="notice error">Vérifie les droits de la fonction admin_list_accounts dans Supabase. Aucun compte ni aucune donnée ne sont modifiés par cette lecture.</div>';return}
   adminAccounts=Array.isArray(data)?data:[];
   $("#adminMessage").classList.add("hidden");
   renderAdminAccounts();
+  await loadAdminMissions();
+}
+async function loadAdminMissions(){
+  if(!isAdmin())return;
+  $('#adminMissions').innerHTML='<div class="notice">Chargement des annonces…</div>';
+  const {data,error}=await db.rpc('admin_list_missions');
+  if(error){$('#adminMissions').innerHTML='<div class="notice error">Impossible de charger les annonces : '+esc(error.message)+'</div>';return}
+  const rows=Array.isArray(data)?data:(data&&Array.isArray(data.items)?data.items:[]);
+  if(!rows.length){$('#adminMissions').innerHTML='<div class="notice">Aucune annonce enregistrée.</div>';return}
+  $('#adminMissions').innerHTML='<div class="admin-mission-count">'+rows.length+' annonce(s)</div><table class="admin-table"><thead><tr><th>Annonce</th><th>Établissement</th><th>Ville</th><th>Date</th><th>Rémunération</th><th>Statut</th><th>Candidatures</th><th>Action</th></tr></thead><tbody>'+rows.map(m=>{
+    const date=m.work_date?new Date(m.work_date+'T12:00:00').toLocaleDateString('fr-FR'):'À convenir';
+    const rate=m.hourly_rate==null?'À convenir':Number(m.hourly_rate).toLocaleString('fr-FR')+' €/h';
+    return `<tr><td><strong>${esc(m.title||'Annonce sans titre')}</strong><div class="muted">${esc(m.job_type||'')}</div></td><td>${esc(m.establishment_name||'Établissement')}</td><td>${esc(m.city||'—')}</td><td>${esc(date)}</td><td>${esc(rate)}</td><td>${esc(m.status||'—')}</td><td>${Number(m.applications_count||0)}</td><td><button class="btn danger small" type="button" data-delete-mission="${esc(m.id)}">Supprimer</button></td></tr>`;
+  }).join('')+'</tbody></table>';
+  $('#adminMissions').querySelectorAll('[data-delete-mission]').forEach(btn=>btn.addEventListener('click',()=>deleteAdminMission(btn.dataset.deleteMission,btn)));
+}
+async function deleteAdminMission(id,button){
+  if(!isAdmin()){msg($('#adminMissionsMessage'),'Accès administrateur requis.','error');return}
+  const missionId=String(id||'');
+  const row=button?.closest('tr');
+  const title=row?.querySelector('td strong')?.textContent||'cette annonce';
+  if(!confirm('Supprimer définitivement « '+title+' » ? Les candidatures et messages associés seront également supprimés. Cette action est irréversible.'))return;
+  if(button)button.disabled=true;
+  const {error}=await db.rpc('admin_delete_mission',{target_mission_id:missionId});
+  if(error){msg($('#adminMissionsMessage'),'Suppression impossible : '+error.message,'error');if(button)button.disabled=false;return}
+  msg($('#adminMissionsMessage'),'Annonce supprimée. Les candidatures et conversations associées ont également été supprimées.','success');
+  await Promise.all([loadAdminMissions(),loadMissions()]);
 }
 async function changeAdminStatus(uid,newStatus,button){
   if(!isAdmin()){msg($("#adminMessage"),"Accès administrateur requis.","error");return}
@@ -119,6 +183,7 @@ async function changeAdminStatus(uid,newStatus,button){
   await loadAdminPanel();
 }
 $("#refreshAdminBtn").addEventListener("click",loadAdminPanel);
+$("#refreshAdminMissionsBtn").addEventListener("click",loadAdminMissions);
 $("#adminSearch").addEventListener("input",renderAdminAccounts);
 $("#adminStatusFilter").addEventListener("change",renderAdminAccounts);
 
