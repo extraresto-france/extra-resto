@@ -1,0 +1,20 @@
+EXTRARESTO — VERSION 7 PWA
+
+Publier les cinq fichiers ensemble à la racine du dépôt GitHub Pages :
+- index.html
+- manifest.json
+- service-worker.js
+- icon-192.png
+- icon-512.png
+
+Remplacer l'ancien index.html et ajouter les quatre autres fichiers.
+GitHub Pages doit servir le site en HTTPS.
+
+Android : ouvrir le site dans Chrome, attendre le chargement, puis utiliser
+le bouton « Installer » ou le menu Chrome > Installer l'application.
+
+iPhone/iPad : ouvrir le site dans Safari > Partager > Sur l'écran d'accueil.
+
+La connexion, les annonces, les candidatures et les messages continuent
+d'utiliser Supabase et nécessitent Internet. Le cache hors ligne conserve
+uniquement la structure de l'application et sa page d'accueil.
