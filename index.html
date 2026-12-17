@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ExtraResto">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9">
-<link rel="apple-touch-icon" href="./icon-192.png?v=9">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=10">
+<link rel="apple-touch-icon" href="./icon-192.png?v=10">
 <title>ExtraResto — Les extras en restauration</title>
 <style>
 :root{--ink:#17251f;--green:#315b45;--mint:#dce9dc;--cream:#f6f5ef;--paper:#fffefa;--muted:#6b756e;--line:#e6e7df;--orange:#f4e3d4;--red:#a43b32}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 3px 18px #17251f18}.head{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;min-width:0}.brand-logo{width:58px;height:58px;flex:0 0 58px;display:block;filter:drop-shadow(0 2px 3px #0003)}.brand-copy{display:flex;flex-direction:column;line-height:1}.brand-name{font-size:30px;font-weight:900;letter-spacing:-.8px;white-space:nowrap}.brand-name .resto{color:#e8c66b}.brand-tagline{font-size:11px;font-weight:600;letter-spacing:.65px;color:#dce9dc;margin-top:5px;white-space:nowrap}.admin-role{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:4px 9px;border-radius:20px;background:#f3df9e;color:#49370c;font-size:11px;font-weight:850;letter-spacing:.45px;vertical-align:middle}nav{display:flex;gap:5px;flex-wrap:wrap}nav button{border:0;background:transparent;color:#e5eee7;padding:9px 12px;border-radius:9px;font:inherit;cursor:pointer}nav button.active,nav button:hover{background:#30483a}
@@ -122,10 +122,20 @@ footer{margin-top:24px;background:rgba(255,255,255,.42);letter-spacing:.025em}
 .dashboard-section-title h3{margin:0;font-size:17px}
 @media(max-width:600px){.dashboard-kpis{grid-template-columns:1fr 1fr}.dashboard-welcome{align-items:flex-start;flex-direction:column}.dashboard-kpi strong{font-size:23px}}
 
+
+/* Guide d'utilisation — fenêtre intégrée */
+.guide-overlay{position:fixed;inset:0;background:rgba(13,28,22,.68);z-index:10000;display:flex;align-items:center;justify-content:center;padding:18px}
+.guide-dialog{background:#fff;color:var(--ink);width:min(760px,100%);max-height:88vh;overflow:auto;border-radius:18px;padding:24px;box-shadow:0 24px 80px rgba(0,0,0,.28)}
+.guide-dialog h2{margin:0 0 6px;color:var(--green)}.guide-dialog h3{margin:18px 0 6px;font-size:16px;color:var(--green)}
+.guide-dialog p,.guide-dialog li{line-height:1.55}.guide-dialog ol{padding-left:22px}.guide-dialog .guide-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.guide-dialog .guide-close{border:0;border-radius:10px;padding:9px 13px;background:#edf2ed;color:#183d30;font-weight:800;cursor:pointer}
+.guide-nav{border:1px solid rgba(232,198,107,.7)!important}
+@media(max-width:650px){.guide-overlay{padding:8px}.guide-dialog{padding:17px;max-height:94vh}.guide-nav{padding:7px 9px!important;font-size:12px!important}}
+
 </style>
 </head>
 <body>
-<header><div class="head"><a class="brand" href="#" aria-label="ExtraResto — accueil" onclick="showView('missions');return false"><svg class="brand-logo" viewBox="0 0 64 64" role="img" aria-label="Logo ExtraResto"><path d="M13 39c-6-2-8-8-5-14 2-4 6-6 11-6 1-9 9-15 18-13 6 1 10 5 12 11 7-1 13 4 13 11 0 7-5 12-12 12H20" fill="none" stroke="#f7f4e8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 33v18m-5-18v8c0 4 2 6 5 6s5-2 5-6v-8m-5 9v9m18-22v23m0-23c-5 5-7 11-7 17m7-17c5 5 7 11 7 17" fill="none" stroke="#e8c66b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 55c10 5 29 5 42-1" fill="none" stroke="#e8c66b" stroke-width="3" stroke-linecap="round"/></svg><span class="brand-copy"><span class="brand-name">Extra<span class="resto">Resto</span></span><span class="brand-tagline">LES EXTRAS EN RESTAURATION</span></span></a><nav><button class="active" data-view="missions">Les extras</button><button data-view="auth" id="authNav">Connexion</button><button data-view="dashboard" id="dashNav" class="hidden">Mon espace <span id="unreadBadge" class="unread hidden">0</span></button><button data-view="dashboard" id="adminNav" class="hidden">Administration</button><button type="button" id="installAppBtn" class="install-cta" aria-label="Installer ExtraResto">↓ Installer</button></nav></div></header>
+<header><div class="head"><a class="brand" href="#" aria-label="ExtraResto — accueil" onclick="showView('missions');return false"><svg class="brand-logo" viewBox="0 0 64 64" role="img" aria-label="Logo ExtraResto"><path d="M13 39c-6-2-8-8-5-14 2-4 6-6 11-6 1-9 9-15 18-13 6 1 10 5 12 11 7-1 13 4 13 11 0 7-5 12-12 12H20" fill="none" stroke="#f7f4e8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 33v18m-5-18v8c0 4 2 6 5 6s5-2 5-6v-8m-5 9v9m18-22v23m0-23c-5 5-7 11-7 17m7-17c5 5 7 11 7 17" fill="none" stroke="#e8c66b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 55c10 5 29 5 42-1" fill="none" stroke="#e8c66b" stroke-width="3" stroke-linecap="round"/></svg><span class="brand-copy"><span class="brand-name">Extra<span class="resto">Resto</span></span><span class="brand-tagline">LES EXTRAS EN RESTAURATION</span></span></a><nav><button class="active" data-view="missions">Les extras</button><button data-view="auth" id="authNav">Connexion</button><button data-view="dashboard" id="dashNav" class="hidden">Mon espace <span id="unreadBadge" class="unread hidden">0</span></button><button data-view="dashboard" id="adminNav" class="hidden">Administration</button><button type="button" id="guideOpenBtn" class="guide-nav">Guide d’utilisation</button><button type="button" id="installAppBtn" class="install-cta" aria-label="Installer ExtraResto">↓ Installer</button></nav></div></header>
 <main class="wrap">
 <section class="hero"><div><div class="eyebrow">La rencontre entre professionnels</div><h1>Les bons renforts.<br>Au bon moment.</h1><p>Consultez les missions en restauration. Créez un compte pour publier une offre ou proposer vos services.</p></div><button class="btn light" onclick="showView('auth')">Créer mon compte</button></section>
 <section id="missionsView"><div class="bar"><h2>Missions disponibles</h2><div class="filters"><input id="search" placeholder="Ville, poste, établissement…"><select id="jobFilter"><option value="">Tous les métiers</option><option>Cuisine</option><option>Service</option><option>Plonge</option><option>Traiteur</option><option>Bar</option><option>Réception</option></select></div></div><div id="missionGrid" class="grid"><div class="notice">Chargement…</div></div></section>
@@ -166,7 +176,48 @@ footer{margin-top:24px;background:rgba(255,255,255,.42);letter-spacing:.025em}
 <div id="publishBox" class="card hidden" style="margin-top:15px"><h3>Publier une mission</h3><form id="missionForm" class="formgrid"><div class="field"><label>Intitulé</label><input name="title" required placeholder="Ex. Commis de cuisine en extra"></div><div class="field"><label>Métier</label><select name="job_type"><option>Cuisine</option><option>Service</option><option>Plonge</option><option>Traiteur</option><option>Bar</option><option>Réception</option></select></div><div class="field"><label>Ville</label><input name="city" required></div><div class="field"><label>Date</label><input name="work_date" type="date"></div><div class="field"><label>Horaires</label><input name="schedule" placeholder="18h00 – 23h00"></div><div class="field"><label>Rémunération horaire (€ brut)</label><input name="hourly_rate" type="number" min="0" step=".5" required></div><div class="field full"><label>Description</label><textarea name="description"></textarea></div><div class="actions full"><button class="btn" type="submit">Publier la mission</button></div></form></div>
 <div id="myApplications" class="card hidden" style="margin-top:15px"><h3>Mes candidatures</h3><div id="applicationsList"></div></div><div id="myMissions" class="card hidden" style="margin-top:15px"><h3>Mes missions et candidatures reçues</h3><div id="myMissionsList"></div></div>
 <div id="messagesPanel" class="card hidden" style="margin-top:15px"><div class="chat-head"><h3>Messagerie</h3><span class="muted">Messages privés liés aux candidatures</span></div><div id="conversationList"></div><div id="chatBox" class="hidden"><div class="chat-head"><strong id="chatTitle">Conversation</strong><button class="btn secondary small" id="closeChat">Fermer</button></div><div id="messageList" class="message-list"></div><form id="messageForm" class="chat-compose"><input name="body" required maxlength="2000" placeholder="Écrire un message…"><button class="btn" type="submit">Envoyer</button></form></div></div>
-</section></main><footer>ExtraResto · Une plateforme simple pour les extras en restauration · Version 9</footer>
+</section></main>
+<div id="guideOverlay" class="guide-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="guide-dialog">
+    <div class="guide-top">
+      <div><div class="eyebrow">AIDE EN LIGNE</div><h2 id="guideTitle">Guide d’utilisation ExtraResto</h2></div>
+      <button type="button" id="guideCloseBtn" class="guide-close" aria-label="Fermer le guide">Fermer ✕</button>
+    </div>
+    <p>Ce guide vous accompagne pour créer votre compte établissement et publier une mission afin de trouver un renfort en restauration.</p>
+    <h3>1. Créer votre compte établissement</h3>
+    <ol>
+      <li>Cliquez sur <strong>Connexion</strong> dans le menu.</li>
+      <li>Dans la partie « Créer un compte », renseignez votre prénom, votre nom, votre téléphone, votre adresse e-mail et choisissez un mot de passe d’au moins 8 caractères.</li>
+      <li>Dans « Type de compte », sélectionnez <strong>Je recrute des extras</strong>.</li>
+      <li>Cliquez sur <strong>Créer mon compte</strong>. Une confirmation par e-mail peut être demandée.</li>
+      <li>Connectez-vous ensuite avec votre adresse e-mail et votre mot de passe.</li>
+    </ol>
+    <h3>2. Compléter les informations de votre établissement</h3>
+    <p>Dans votre espace, renseignez les informations demandées sur votre établissement, notamment son nom, son adresse, son téléphone et une description. Cliquez sur <strong>Enregistrer l’établissement</strong>.</p>
+    <h3>3. Publier une annonce de mission</h3>
+    <ol>
+      <li>Dans votre espace établissement, ouvrez la rubrique <strong>Publier une mission</strong>.</li>
+      <li>Indiquez un intitulé précis, par exemple « Commis de cuisine en extra ».</li>
+      <li>Sélectionnez le métier : cuisine, service, plonge, traiteur, bar ou réception.</li>
+      <li>Renseignez la ville, la date, les horaires et la rémunération horaire brute.</li>
+      <li>Dans la description, détaillez les tâches, les compétences attendues et les informations utiles.</li>
+      <li>Cliquez sur <strong>Publier la mission</strong>.</li>
+    </ol>
+    <h3>4. Suivre les candidatures et contacter les candidats</h3>
+    <p>Consultez la rubrique <strong>Mes missions et candidatures reçues</strong> pour suivre les réponses. Utilisez la messagerie ExtraResto pour échanger avec les candidats et préciser les modalités de la mission.</p>
+    <h3>Quelques conseils</h3>
+    <ul>
+      <li>Rédigez un intitulé de poste clair.</li>
+      <li>Précisez les dates, les horaires et le lieu de travail.</li>
+      <li>Décrivez concrètement les tâches et le profil recherché.</li>
+      <li>Consultez régulièrement votre espace et vos messages.</li>
+    </ul>
+    <p><strong>Besoin d’aide ?</strong> Utilisez les coordonnées de contact communiquées par l’équipe ExtraResto.</p>
+    <div class="actions"><button type="button" id="guideCloseBottom" class="btn">J’ai compris</button></div>
+  </div>
+</div>
+
+<footer>ExtraResto · Une plateforme simple pour les extras en restauration · Version 9.1</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 // Configuration Supabase : gardez votre clé sb_publishable_ actuelle ici. N'utilisez jamais une clé secret/service_role dans ce fichier public.
@@ -174,6 +225,14 @@ const SUPABASE_URL="https://acntetwymbbaaogpunzi.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_W5JRgUXaF1AyPlJgR-eEGQ_5DV_uqRj";
 const db=SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_")?window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY):null;
 const $=s=>document.querySelector(s);let currentUser=null,currentProfile=null,myEstablishment=null,activeConversation=null,selectedPhoto=null,knownUnread=0,pollHandle=null;
+
+function openGuide(){const overlay=$("#guideOverlay");overlay.classList.remove("hidden");$("#guideCloseBtn").focus()}
+function closeGuide(){$("#guideOverlay").classList.add("hidden");$("#guideOpenBtn").focus()}
+$("#guideOpenBtn").addEventListener("click",openGuide);
+$("#guideCloseBtn").addEventListener("click",closeGuide);
+$("#guideCloseBottom").addEventListener("click",closeGuide);
+$("#guideOverlay").addEventListener("click",e=>{if(e.target.id==="guideOverlay")closeGuide()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#guideOverlay").classList.contains("hidden"))closeGuide()});
 function showView(v){["missions","auth","dashboard"].forEach(x=>$("#"+x+"View").classList.toggle("hidden",x!==v));document.querySelectorAll("nav button[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===v));window.scrollTo({top:0,behavior:"smooth"})}document.querySelectorAll("nav button[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));$("#adminNav").addEventListener("click",()=>{showView("dashboard");setTimeout(()=>$("#adminPanel").scrollIntoView({behavior:"smooth",block:"start"}),80)});
 function setupDashboard(role,profile,user){
   const first=(profile?.first_name||profile?.full_name||user?.email||"").split(/[ @]/)[0];
