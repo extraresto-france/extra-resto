@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ExtraResto">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=13">
-<link rel="apple-touch-icon" href="./icon-192.png?v=13">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=14">
+<link rel="apple-touch-icon" href="./icon-192.png?v=14">
 <title>ExtraResto — Les extras en restauration</title>
 <style>
 :root{--ink:#17251f;--green:#315b45;--mint:#dce9dc;--cream:#f6f5ef;--paper:#fffefa;--muted:#6b756e;--line:#e6e7df;--orange:#f4e3d4;--red:#a43b32}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 3px 18px #17251f18}.head{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;min-width:0}.brand-logo{width:58px;height:58px;flex:0 0 58px;display:block;filter:drop-shadow(0 2px 3px #0003)}.brand-copy{display:flex;flex-direction:column;line-height:1}.brand-name{font-size:30px;font-weight:900;letter-spacing:-.8px;white-space:nowrap}.brand-name .resto{color:#e8c66b}.brand-tagline{font-size:11px;font-weight:600;letter-spacing:.65px;color:#dce9dc;margin-top:5px;white-space:nowrap}.admin-role{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:4px 9px;border-radius:20px;background:#f3df9e;color:#49370c;font-size:11px;font-weight:850;letter-spacing:.45px;vertical-align:middle}nav{display:flex;gap:5px;flex-wrap:wrap}nav button{border:0;background:transparent;color:#e5eee7;padding:9px 12px;border-radius:9px;font:inherit;cursor:pointer}nav button.active,nav button:hover{background:#30483a}
@@ -147,10 +147,13 @@ footer{margin-top:24px;background:rgba(255,255,255,.42);letter-spacing:.025em}
 .mission-description{white-space:pre-wrap}
 @media(max-width:600px){.mission-details{grid-template-columns:1fr}.mission-detail-wide{grid-column:auto}}
 
-</style>
+
+.contact-nav{display:inline-flex;align-items:center;justify-content:center;text-decoration:none!important;cursor:pointer}
+@media(max-width:600px){.contact-nav{font-size:12px!important}}
+\n</style>
 </head>
 <body>
-<header><div class="head"><a class="brand" href="#" aria-label="ExtraResto — accueil" onclick="showView('missions');return false"><svg class="brand-logo" viewBox="0 0 64 64" role="img" aria-label="Logo ExtraResto"><path d="M13 39c-6-2-8-8-5-14 2-4 6-6 11-6 1-9 9-15 18-13 6 1 10 5 12 11 7-1 13 4 13 11 0 7-5 12-12 12H20" fill="none" stroke="#f7f4e8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 33v18m-5-18v8c0 4 2 6 5 6s5-2 5-6v-8m-5 9v9m18-22v23m0-23c-5 5-7 11-7 17m7-17c5 5 7 11 7 17" fill="none" stroke="#e8c66b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 55c10 5 29 5 42-1" fill="none" stroke="#e8c66b" stroke-width="3" stroke-linecap="round"/></svg><span class="brand-copy"><span class="brand-name">Extra<span class="resto">Resto</span></span><span class="brand-tagline">LES EXTRAS EN RESTAURATION</span></span></a><nav><button class="active" data-view="missions">Les extras</button><button data-view="auth" id="authNav">Connexion</button><button data-view="dashboard" id="dashNav" class="hidden">Mon espace <span id="unreadBadge" class="unread hidden">0</span></button><button data-view="dashboard" id="adminNav" class="hidden">Administration</button><button type="button" id="guideOpenBtn" class="guide-nav">Guide d’utilisation</button><button type="button" id="installAppBtn" class="install-cta" aria-label="Installer ExtraResto">↓ Installer</button></nav></div></header>
+<header><div class="head"><a class="brand" href="#" aria-label="ExtraResto — accueil" onclick="showView('missions');return false"><svg class="brand-logo" viewBox="0 0 64 64" role="img" aria-label="Logo ExtraResto"><path d="M13 39c-6-2-8-8-5-14 2-4 6-6 11-6 1-9 9-15 18-13 6 1 10 5 12 11 7-1 13 4 13 11 0 7-5 12-12 12H20" fill="none" stroke="#f7f4e8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 33v18m-5-18v8c0 4 2 6 5 6s5-2 5-6v-8m-5 9v9m18-22v23m0-23c-5 5-7 11-7 17m7-17c5 5 7 11 7 17" fill="none" stroke="#e8c66b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 55c10 5 29 5 42-1" fill="none" stroke="#e8c66b" stroke-width="3" stroke-linecap="round"/></svg><span class="brand-copy"><span class="brand-name">Extra<span class="resto">Resto</span></span><span class="brand-tagline">LES EXTRAS EN RESTAURATION</span></span></a><nav><button class="active" data-view="missions">Les extras</button><button data-view="auth" id="authNav">Connexion</button><button data-view="dashboard" id="dashNav" class="hidden">Mon espace <span id="unreadBadge" class="unread hidden">0</span></button><button data-view="dashboard" id="adminNav" class="hidden">Administration</button><button type="button" id="guideOpenBtn" class="guide-nav">Guide d’utilisation</button><a class="guide-nav contact-nav" href="mailto:tribout.victorien@gmail.com?subject=Assistance%20ExtraResto&body=Bonjour%2C%0A%0AMon%20probl%C3%A8me%20%3A%0A%0A%0AMon%20compte%20( candidat%20ou%20%C3%A9tablissement )%20%3A%0A%0AMerci.">Contact</a><button type="button" id="installAppBtn" class="install-cta" aria-label="Installer ExtraResto">↓ Installer</button></nav></div></header>
 <main class="wrap">
 <section class="hero"><div><div class="eyebrow">La rencontre entre professionnels</div><h1>Les bons renforts.<br>Au bon moment.</h1><p>Consultez les missions en restauration. Créez un compte pour publier une offre ou proposer vos services.</p></div><button class="btn light" onclick="showView('auth')">Créer mon compte</button></section>
 <section id="missionsView"><div class="bar"><h2>Missions disponibles</h2><div class="filters"><input id="search" placeholder="Ville, poste, établissement…"><select id="jobFilter"><option value="">Tous les métiers</option><option>Cuisine</option><option>Service</option><option>Plonge</option><option>Traiteur</option><option>Bar</option><option>Réception</option></select></div></div><div id="missionGrid" class="grid"><div class="notice">Chargement…</div></div></section>
@@ -227,12 +230,12 @@ footer{margin-top:24px;background:rgba(255,255,255,.42);letter-spacing:.025em}
       <li>Décrivez concrètement les tâches et le profil recherché.</li>
       <li>Consultez régulièrement votre espace et vos messages.</li>
     </ul>
-    <p><strong>Besoin d’aide ?</strong> Utilisez les coordonnées de contact communiquées par l’équipe ExtraResto.</p>
+    <p><strong>Besoin d’aide ?</strong> Contactez directement ExtraResto : <a href="mailto:tribout.victorien@gmail.com?subject=Assistance%20ExtraResto">tribout.victorien@gmail.com</a>.</p>
     <div class="actions"><button type="button" id="guideCloseBottom" class="btn">J’ai compris</button></div>
   </div>
 </div>
 
-<footer>ExtraResto · Une plateforme simple pour les extras en restauration · Version 9.4</footer>
+<footer>ExtraResto · Une plateforme simple pour les extras en restauration · <a href="mailto:tribout.victorien@gmail.com?subject=Assistance%20ExtraResto" style="color:inherit;text-decoration:underline">Contact et assistance</a> · Version 9.5</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 // Configuration Supabase : gardez votre clé sb_publishable_ actuelle ici. N'utilisez jamais une clé secret/service_role dans ce fichier public.
