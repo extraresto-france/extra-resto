@@ -239,6 +239,22 @@ footer{background:rgba(255,255,255,.55);border-color:#e7e4da}
   .dashboard-action{min-height:64px;padding:11px 12px}
 }
 
+
+/* V15 — centre de notifications unifié */
+.notification-filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.notification-filters button.active{background:#1d4935!important;color:#fff!important}
+.notification-row{display:flex;align-items:flex-start;gap:12px;padding:13px 2px;border-bottom:1px solid #e9e5db}
+.notification-row:last-child{border-bottom:0}
+.notification-symbol{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:#e8f0e7;color:#24543d;display:grid;place-items:center;font-size:17px;font-weight:800}
+.notification-row.unread{background:#fffaf0;margin:0 -8px;padding:13px 10px;border-radius:12px}
+.notification-row.unread .notification-symbol{background:#ffedc9;color:#9a6416}
+.notification-copy{flex:1;min-width:0}
+.notification-copy strong{display:block;color:#20392c;font-size:13px}
+.notification-copy p{margin:3px 0 0;color:#6d786f;font-size:12px;line-height:1.4}
+.notification-copy time{display:block;color:#929a93;font-size:10px;margin-top:5px}
+.notification-dot{width:7px;height:7px;border-radius:50%;background:#e8a12a;display:inline-block;margin-left:5px;vertical-align:middle}
+@media(max-width:520px){.notification-row{gap:9px}.notification-symbol{width:34px;height:34px;flex-basis:34px}}
+
 </style>
 </head>
 <body>
@@ -268,6 +284,14 @@ footer{background:rgba(255,255,255,.55);border-color:#e7e4da}
 <div id="missionNotifications" class="card hidden" style="margin:14px 0">
   <div class="chat-head"><div><h3 style="margin:0">Nouvelles annonces</h3><p class="muted" style="margin:4px 0 0">Toutes les nouvelles missions publiées sur ExtraResto.</p></div><button type="button" class="btn secondary small" id="enableMissionAlerts">Activer les alertes</button></div>
   <div id="missionNotificationList"><p class="muted">Chargement des notifications…</p></div>
+</div>
+<div id="notificationCenter" class="card hidden" style="margin:14px 0">
+  <div class="chat-head"><div><h3 style="margin:0">Centre de notifications</h3><p class="muted" style="margin:4px 0 0">Missions et nouveaux messages liés à votre compte.</p></div><button type="button" class="btn secondary small" id="refreshNotificationCenter">Actualiser</button></div>
+  <div class="notification-filters" role="group" aria-label="Filtrer les notifications">
+    <button type="button" class="btn secondary small active" data-notif-filter="all">Toutes</button>
+    <button type="button" class="btn secondary small" data-notif-filter="unread">Non lues</button>
+  </div>
+  <div id="notificationCenterList"><p class="muted">Chargement des notifications…</p></div>
 </div>
 
 
@@ -335,7 +359,7 @@ footer{background:rgba(255,255,255,.55);border-color:#e7e4da}
   </div>
 </div>
 
-<footer>ExtraResto · Une plateforme simple pour les extras en restauration · <a href="mailto:extra-resto@gmx.fr?subject=Assistance%20ExtraResto" style="color:inherit;text-decoration:underline">Contact et assistance</a> · Version 14.0</footer>
+<footer>ExtraResto · Une plateforme simple pour les extras en restauration · <a href="mailto:extra-resto@gmx.fr?subject=Assistance%20ExtraResto" style="color:inherit;text-decoration:underline">Contact et assistance</a> · Version 15.0</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 // Configuration Supabase : gardez votre clé sb_publishable_ actuelle ici. N'utilisez jamais une clé secret/service_role dans ce fichier public.
@@ -400,7 +424,7 @@ $("#search").addEventListener("input",renderMissions);$("#jobFilter").addEventLi
 $("#signupForm").addEventListener("submit",async e=>{e.preventDefault();if(!db)return;const f=Object.fromEntries(new FormData(e.target).entries());const full_name=(f.first_name+" "+f.last_name).trim();const {data,error}=await db.auth.signUp({email:f.email,password:f.password,options:{data:{full_name,first_name:f.first_name,last_name:f.last_name,phone:f.phone,role:f.role}}});if(error){msg($("#authMessage"),error.message,"error");return}msg($("#authMessage"),data.session?"Compte créé. Complétez votre profil dans Mon espace.":"Compte créé. Confirmez votre adresse e-mail, puis connectez-vous.","success");e.target.reset();if(data.session)await refreshSession()});
 $("#loginForm").addEventListener("submit",async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());const {error}=await db.auth.signInWithPassword({email:f.email,password:f.password});if(error){msg($("#authMessage"),error.message,"error");return}await refreshSession();showView("dashboard")});
 $("#logoutBtn").addEventListener("click",async()=>{if(pollHandle)clearInterval(pollHandle);await db.auth.signOut();currentUser=null;showView("missions");$("#dashNav").classList.add("hidden");$("#adminNav").classList.add("hidden");$("#adminPanel").classList.add("hidden");$("#authNav").classList.remove("hidden")});
-async function refreshSession(){if(!db)return;const {data:{user}}=await db.auth.getUser();currentUser=user;if(!user){$("#dashNav").classList.add("hidden");$("#adminNav").classList.add("hidden");$("#adminPanel").classList.add("hidden");$("#authNav").classList.remove("hidden");return}$("#dashNav").classList.remove("hidden");$("#authNav").classList.add("hidden");$("#adminNav").classList.toggle("hidden",!isAdmin());$("#adminPanel").classList.toggle("hidden",!isAdmin());if(isAdmin())await loadAdminPanel();const {data:profile,error}=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();if(error){msg($("#accountMessage"),error.message,"error");return}currentProfile=profile;const role=profile?.role||user.user_metadata?.role;const admin=isAdmin();setupDashboard(role,profile,user);$("#whoami").innerHTML=esc(profile?.full_name||user.email)+(admin?' <span class="admin-role">✦ ADMINISTRATEUR</span>':" · "+(role==="establishment"?"Établissement":"Candidat"));$("#candidateSetup").classList.toggle("hidden",admin||role!=="candidate");$("#missionNotifications").classList.toggle("hidden",admin||role!=="candidate");$("#establishmentSetup").classList.toggle("hidden",admin||role!=="establishment");$("#publishBox").classList.add("hidden");$("#myApplications").classList.toggle("hidden",admin||role!=="candidate");$("#myMissions").classList.toggle("hidden",admin||role!=="establishment");$("#messagesPanel").classList.remove("hidden");if(role==="candidate")await loadCandidateProfile();if(role==="candidate")await loadMissionNotifications(false);if(role==="establishment")await loadMyEstablishment();await loadMyApplications();if(role==="establishment")await loadMyMissions();await refreshUnread();if(pollHandle)clearInterval(pollHandle);pollHandle=setInterval(async()=>{await refreshUnread();if(currentProfile?.role==="candidate")await loadMissionNotifications(true);if(activeConversation)await loadMessages(activeConversation.applicationId,false)},20000);if("Notification" in window&&Notification.permission==="default")Notification.requestPermission().catch(()=>{})}
+async function refreshSession(){if(!db)return;const {data:{user}}=await db.auth.getUser();currentUser=user;if(!user){$("#dashNav").classList.add("hidden");$("#adminNav").classList.add("hidden");$("#adminPanel").classList.add("hidden");$("#authNav").classList.remove("hidden");return}$("#dashNav").classList.remove("hidden");$("#authNav").classList.add("hidden");$("#adminNav").classList.toggle("hidden",!isAdmin());$("#adminPanel").classList.toggle("hidden",!isAdmin());if(isAdmin())await loadAdminPanel();const {data:profile,error}=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();if(error){msg($("#accountMessage"),error.message,"error");return}currentProfile=profile;const role=profile?.role||user.user_metadata?.role;const admin=isAdmin();setupDashboard(role,profile,user);$("#whoami").innerHTML=esc(profile?.full_name||user.email)+(admin?' <span class="admin-role">✦ ADMINISTRATEUR</span>':" · "+(role==="establishment"?"Établissement":"Candidat"));$("#candidateSetup").classList.toggle("hidden",admin||role!=="candidate");$("#missionNotifications").classList.add("hidden");$("#establishmentSetup").classList.toggle("hidden",admin||role!=="establishment");$("#publishBox").classList.add("hidden");$("#myApplications").classList.toggle("hidden",admin||role!=="candidate");$("#myMissions").classList.toggle("hidden",admin||role!=="establishment");$("#messagesPanel").classList.remove("hidden");$("#notificationCenter").classList.toggle("hidden",admin);if(role==="candidate")await loadCandidateProfile();if(role==="candidate")await loadMissionNotifications(false);if(role==="establishment")await loadMyEstablishment();await loadMyApplications();if(role==="establishment")await loadMyMissions();await refreshUnread();await loadNotificationCenter(false);if(pollHandle)clearInterval(pollHandle);pollHandle=setInterval(async()=>{await refreshUnread();await loadNotificationCenter(true);if(currentProfile?.role==="candidate")await loadMissionNotifications(true);if(activeConversation)await loadMessages(activeConversation.applicationId,false)},20000);if("Notification" in window&&Notification.permission==="default")Notification.requestPermission().catch(()=>{})}
 async function loadCandidateProfile(){const {data,error}=await db.from("candidate_profiles").select("*").eq("id",currentUser.id).maybeSingle();if(error){msg($("#accountMessage"),"Profil : "+error.message,"error");return}const f=$("#candidateForm").elements;const p=data||{};f.first_name.value=currentProfile?.first_name||currentUser.user_metadata?.first_name||"";f.last_name.value=currentProfile?.last_name||currentUser.user_metadata?.last_name||"";f.phone.value=currentProfile?.phone||currentUser.user_metadata?.phone||"";f.city.value=p.city||"";f.experience.value=p.experience||"";f.skills.value=Array.isArray(p.skills)?p.skills.join(", "):"";f.jobs.value=(p.job_preferences||[]).join(", ");f.bio.value=p.bio||"";if(p.photo_path){const {data:signed}=await db.storage.from("candidate-photos").createSignedUrl(p.photo_path,3600);if(signed?.signedUrl)$("#photoPreview").src=signed.signedUrl}}
 $("#candidatePhoto").addEventListener("change",e=>{const file=e.target.files?.[0];if(!file)return;if(file.size>4*1024*1024){msg($("#accountMessage"),"La photo doit faire 4 Mo maximum.","error");e.target.value="";return}selectedPhoto=file;$("#photoPreview").src=URL.createObjectURL(file)});
 $("#candidateForm").addEventListener("submit",async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());const full_name=(f.first_name+" "+f.last_name).trim();const {error:pe}=await db.from("profiles").update({first_name:f.first_name,last_name:f.last_name,full_name,phone:f.phone}).eq("id",currentUser.id);if(pe){msg($("#accountMessage"),"Coordonnées : "+pe.message,"error");return}let photo_path=null;const {data:old}=await db.from("candidate_profiles").select("photo_path").eq("id",currentUser.id).maybeSingle();photo_path=old?.photo_path||null;if(selectedPhoto){const ext=(selectedPhoto.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");const path=currentUser.id+"/profile-"+Date.now()+"."+ext;const {error:up}=await db.storage.from("candidate-photos").upload(path,selectedPhoto,{upsert:true,contentType:selectedPhoto.type||"image/jpeg"});if(up){msg($("#accountMessage"),"Photo : "+up.message,"error");return}photo_path=path}const row={id:currentUser.id,city:f.city,experience:f.experience,skills:f.skills.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean),bio:f.bio,job_preferences:f.jobs.split(",").map(x=>x.trim()).filter(Boolean),photo_path};const {error}=await db.from("candidate_profiles").upsert(row);if(error){msg($("#accountMessage"),"Profil : "+error.message,"error");return}selectedPhoto=null;currentProfile={...currentProfile,first_name:f.first_name,last_name:f.last_name,full_name,phone:f.phone};msg($("#accountMessage"),"Profil candidat enregistré.","success")});
@@ -439,6 +463,70 @@ async function deleteMyMission(id,mission,button){
 window.openConversation=async function(applicationId,receiverId,title){if(!receiverId){alert("Impossible d'identifier le destinataire.");return}activeConversation={applicationId,receiverId,title};$("#chatTitle").textContent="Conversation avec "+title;$("#chatBox").classList.remove("hidden");await loadMessages(applicationId,true);$("#chatBox").scrollIntoView({behavior:"smooth",block:"nearest"})};$("#closeChat").addEventListener("click",()=>{$("#chatBox").classList.add("hidden");activeConversation=null});
 async function loadMessages(applicationId,markRead){const {data,error}=await db.from("messages").select("id,sender_id,receiver_id,body,is_read,created_at").eq("application_id",applicationId).order("created_at",{ascending:true});if(error){$("#messageList").innerHTML='<p class="muted">'+esc(error.message)+"</p>";return}$("#messageList").innerHTML=(data||[]).map(m=>`<div class="bubble ${m.sender_id===currentUser.id?"mine":""}">${esc(m.body)}<div class="smallprint">${new Date(m.created_at).toLocaleString("fr-FR")}</div></div>`).join("")||'<p class="muted">Aucun message. Commencez la conversation.</p>';if(markRead){const ids=(data||[]).filter(m=>m.receiver_id===currentUser.id&&!m.is_read).map(m=>m.id);if(ids.length)await db.from("messages").update({is_read:true}).in("id",ids)}$("#messageList").scrollTop=$("#messageList").scrollHeight;await refreshUnread()}
 $("#messageForm").addEventListener("submit",async e=>{e.preventDefault();if(!activeConversation)return;const body=new FormData(e.target).get("body").trim();if(!body)return;const {error}=await db.from("messages").insert({application_id:activeConversation.applicationId,sender_id:currentUser.id,receiver_id:activeConversation.receiverId,body});if(error){msg($("#accountMessage"),"Message non envoyé : "+error.message,"error");return}e.target.reset();await loadMessages(activeConversation.applicationId,true)});
+
+let notificationFilter="all";
+let notificationCache=[];
+async function loadNotificationCenter(showBrowserAlert=false){
+  if(!currentUser)return;
+  const items=[];
+  // Existing V10 database notifications: new missions for candidates.
+  if(currentProfile?.role==="candidate"){
+    const {data:missions}=await db.from("mission_notifications")
+      .select("id,mission_id,title,job_type,city,created_at,is_read")
+      .eq("candidate_id",currentUser.id).order("created_at",{ascending:false}).limit(30);
+    (missions||[]).forEach(n=>items.push({
+      key:"mission-"+n.id,type:"mission",title:"Nouvelle mission : "+(n.title||"Mission"),
+      detail:[n.job_type,n.city].filter(Boolean).join(" · ")||"Une nouvelle annonce est disponible",
+      created_at:n.created_at,is_read:!!n.is_read,mission_id:n.mission_id,source_id:n.id
+    }));
+  }
+  // Existing message table: notifications work for both account types.
+  const {data:messages}=await db.from("messages")
+    .select("id,application_id,sender_id,body,created_at,is_read")
+    .eq("receiver_id",currentUser.id).order("created_at",{ascending:false}).limit(30);
+  (messages||[]).forEach(m=>items.push({
+    key:"message-"+m.id,type:"message",title:"Nouveau message",
+    detail:(m.body||"").slice(0,115),created_at:m.created_at,is_read:!!m.is_read,
+    application_id:m.application_id,source_id:m.id
+  }));
+  items.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  const previous=new Set(notificationCache.map(n=>n.key));
+  const fresh=items.filter(n=>!previous.has(n.key)&&!n.is_read);
+  if(showBrowserAlert&&fresh.length&&document.hidden&&"Notification" in window&&Notification.permission==="granted"){
+    new Notification("ExtraResto — nouvelle activité",{body:fresh.length===1?fresh[0].title:fresh.length+" nouvelles notifications"});
+  }
+  notificationCache=items;
+  const unread=items.filter(n=>!n.is_read).length;
+  const badge=$("#unreadBadge");
+  if(badge){badge.textContent=String(unread);badge.classList.toggle("hidden",unread===0)}
+  renderNotificationCenter();
+}
+function renderNotificationCenter(){
+  const target=$("#notificationCenterList");if(!target)return;
+  const rows=notificationFilter==="unread"?notificationCache.filter(n=>!n.is_read):notificationCache;
+  if(!rows.length){target.innerHTML='<p class="muted">Aucune notification'+(notificationFilter==="unread"?" non lue":"")+' pour le moment.</p>';return}
+  target.innerHTML=rows.map(n=>`<div class="notification-row ${n.is_read?"":"unread"}"><span class="notification-symbol" aria-hidden="true">${n.type==="message"?"✉":"▣"}</span><div class="notification-copy"><strong>${esc(n.title)}${n.is_read?"":'<i class="notification-dot"></i>'}</strong><p>${esc(n.detail||"")}</p><time>${new Date(n.created_at).toLocaleString("fr-FR")}</time></div><button class="btn secondary small" type="button" data-center-key="${esc(n.key)}">${n.is_read?"Ouvrir":"Consulter"}</button></div>`).join("");
+  target.querySelectorAll("[data-center-key]").forEach(btn=>btn.addEventListener("click",async()=>{
+    const n=notificationCache.find(x=>x.key===btn.dataset.centerKey);if(!n)return;
+    if(n.type==="message"){
+      await db.from("messages").update({is_read:true}).eq("id",n.source_id).eq("receiver_id",currentUser.id);
+      await refreshUnread();
+      $("#messagesPanel").scrollIntoView({behavior:"smooth",block:"start"});
+    }else{
+      await db.from("mission_notifications").update({is_read:true}).eq("id",n.source_id).eq("candidate_id",currentUser.id);
+      showView("missions");
+      const mission=allMissions.find(m=>String(m.id)===String(n.mission_id));
+      if(mission){$("#search").value=mission.title||"";renderMissions()}
+    }
+    await loadNotificationCenter(false);
+  }));
+}
+$("#refreshNotificationCenter")?.addEventListener("click",()=>loadNotificationCenter(false));
+document.querySelectorAll("[data-notif-filter]").forEach(btn=>btn.addEventListener("click",()=>{
+  notificationFilter=btn.dataset.notifFilter;
+  document.querySelectorAll("[data-notif-filter]").forEach(b=>b.classList.toggle("active",b===btn));
+  renderNotificationCenter();
+}));
 
 let knownMissionNotificationIds=new Set();
 async function loadMissionNotifications(showBrowserAlert=false){
