@@ -359,7 +359,7 @@ footer{background:rgba(255,255,255,.55);border-color:#e7e4da}
   </div>
 </div>
 
-<footer>ExtraResto · Une plateforme simple pour les extras en restauration · <a href="mailto:extra-resto@gmx.fr?subject=Assistance%20ExtraResto" style="color:inherit;text-decoration:underline">Contact et assistance</a> · Version 15.1</footer>
+<footer>ExtraResto · Une plateforme simple pour les extras en restauration · <a href="mailto:extra-resto@gmx.fr?subject=Assistance%20ExtraResto" style="color:inherit;text-decoration:underline">Contact et assistance</a> · Version 16.0</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 // Configuration Supabase : gardez votre clé sb_publishable_ actuelle ici. N'utilisez jamais une clé secret/service_role dans ce fichier public.
@@ -568,6 +568,7 @@ async function refreshUnread(){if(!currentUser)return;const {count,error}=await 
 // Les droits réels sont également contrôlés par les fonctions RPC côté Supabase.
 let adminAccounts=[];
 let adminProfilesById={};
+let adminProfileLoadError="";
 function isAdmin(){return currentUser?.app_metadata?.role==="admin"}
 function accountStatusLabel(status){const s=String(status||"pending").toLowerCase();return s==="active"?"Actif":s==="suspended"?"Suspendu":s==="pending"?"En attente":s}
 function renderAdminAccounts(){
@@ -603,15 +604,23 @@ function renderAdminAccounts(){
 }
 async function loadAdminSupplementaryProfiles(){
   adminProfilesById={};
-  // Lecture complémentaire facultative : si les règles RLS l'interdisent, le tableau principal reste opérationnel.
-  const {data:profiles,error}=await db.from('profiles').select('id,role,first_name,last_name,full_name,phone');
-  if(error)return;
-  (profiles||[]).forEach(p=>{adminProfilesById[p.id]={...p}});
-  const {data:candidates}=await db.from('candidate_profiles').select('id,city,experience,skills,bio,job_preferences,photo_path');
-  (candidates||[]).forEach(p=>{adminProfilesById[p.id]={...(adminProfilesById[p.id]||{}),...p}});
-  const {data:establishments}=await db.from('establishments').select('owner_id,name,city,phone,description');
-  (establishments||[]).forEach(p=>{adminProfilesById[p.owner_id]={...(adminProfilesById[p.owner_id]||{}),establishment:p}});
+  // Les profils sont lus par une fonction RPC SECURITY DEFINER réservée aux administrateurs.
+  // Cela évite de dépendre des règles RLS ordinaires appliquées aux tables de profils.
+  const {data,error}=await db.rpc('admin_list_account_profiles');
+  if(error){
+    adminProfileLoadError=error.message||'Lecture des profils refusée';
+    console.warn('ExtraResto admin profiles:',error);
+    return false;
+  }
+  adminProfileLoadError='';
+  const rows=Array.isArray(data)?data:(data&&Array.isArray(data.items)?data.items:[]);
+  rows.forEach(p=>{
+    const uid=p.id||p.user_id||p.owner_id;
+    if(uid)adminProfilesById[uid]={...p,establishment:p.establishment||null};
+  });
+  return true;
 }
+
 async function showAdminUserDetail(uid){
   if(!isAdmin())return;
   const a=adminAccounts.find(x=>(x.uid||x.user_id||x.id)===uid);
@@ -623,7 +632,8 @@ async function showAdminUserDetail(uid){
   const role=p.role==='candidate'?'Candidat':p.role==='establishment'?'Établissement':'Compte utilisateur';
   const fields=[['Type de compte',role],['E-mail',a.email||'—'],['Téléphone',a.phone||p.phone||'—'],['Ville',p.city||p.establishment?.city||'—'],['Expériences professionnelles',p.experience||'—'],['Compétences',Array.isArray(p.skills)?p.skills.join(', '):'—'],['Métiers recherchés',Array.isArray(p.job_preferences)?p.job_preferences.join(', '):'—'],['Établissement',p.establishment?.name||'—'],['Présentation',p.bio||p.establishment?.description||'—']];
   $('#adminDetailTitle').textContent=name;
-  $('#adminDetailContent').innerHTML=`<div class="admin-detail">${photo?`<img src="${esc(photo)}" alt="Photo de profil">`:'<div class="profile-photo" aria-label="Aucune photo"></div>'}<dl>${fields.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div><p class="admin-note">Les informations indisponibles ne sont pas exposées par les autorisations actuelles de la base.</p>`;
+  const warning=adminProfileLoadError?`<p class="admin-note">Les informations complémentaires n’ont pas pu être chargées : ${esc(adminProfileLoadError)}. Vérifie que le script SQL de mise à jour V16 a bien été exécuté dans Supabase.</p>`:'';
+  $('#adminDetailContent').innerHTML=`<div class="admin-detail">${photo?`<img src="${esc(photo)}" alt="Photo de profil">`:'<div class="profile-photo" aria-label="Aucune photo"></div>'}<dl>${fields.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>${warning}`;
   $('#adminUserDetail').classList.remove('hidden');
   $('#adminUserDetail').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
@@ -634,6 +644,7 @@ async function loadAdminPanel(){
   const {data,error}=await db.rpc("admin_list_accounts");
   if(error){msg($("#adminMessage"),"Impossible de charger les comptes : "+error.message,"error");$("#adminAccounts").innerHTML='<div class="notice error">Vérifie les droits de la fonction admin_list_accounts dans Supabase. Aucun compte ni aucune donnée ne sont modifiés par cette lecture.</div>';return}
   adminAccounts=Array.isArray(data)?data:[];
+  await loadAdminSupplementaryProfiles();
   $("#adminMessage").classList.add("hidden");
   renderAdminAccounts();
   await loadAdminMissions();
