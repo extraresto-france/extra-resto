@@ -22,7 +22,7 @@
 @media(max-width:560px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-toolbar input{min-width:0;flex:1}}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{align-items:flex-start;flex-direction:column}.authgrid{grid-template-columns:1fr}}@media(max-width:560px){.brand-logo{width:48px;height:48px;flex-basis:48px}.brand-name{font-size:25px}.brand-tagline{font-size:9px}.head{align-items:flex-start;flex-direction:column;padding:11px 14px}.wrap{padding:17px 13px 40px}.grid,.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.filters{width:100%}.filters input,.filters select{min-width:0;flex:1}.hero{padding:23px}.hero .btn{width:100%}nav{width:100%}nav button{padding:8px 9px}.chat-compose{flex-direction:column}.profile-photo{width:90px;height:90px}}
 
-/* EXTRA RESTO — VERSION 18 : profil minimum obligatoire avant candidature */
+/* EXTRA RESTO — VERSION 19 : sécurisation serveur des candidatures */
 :root{
   --ink:#14271f;--green:#28543e;--mint:#e4eee5;--cream:#f5f3ec;
   --paper:#fffefa;--muted:#68756c;--line:#e4e6dc;--gold:#e8c66b;
@@ -359,7 +359,7 @@ footer{background:rgba(255,255,255,.55);border-color:#e7e4da}
   </div>
 </div>
 
-<footer>ExtraResto · Une plateforme simple pour les extras en restauration · <a href="mailto:extra-resto@gmx.fr?subject=Assistance%20ExtraResto" style="color:inherit;text-decoration:underline">Contact et assistance</a> · Version 18.0</footer>
+<footer>ExtraResto · Une plateforme simple pour les extras en restauration · <a href="mailto:extra-resto@gmx.fr?subject=Assistance%20ExtraResto" style="color:inherit;text-decoration:underline">Contact et assistance</a> · Version 19.0</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 // Configuration Supabase : gardez votre clé sb_publishable_ actuelle ici. N'utilisez jamais une clé secret/service_role dans ce fichier public.
@@ -481,7 +481,7 @@ async function applyToMission(id){
   }
   const message=prompt("Ajouter un court message (facultatif) :")||"";
   const {error}=await db.from("applications").insert({mission_id:id,candidate_id:currentUser.id,message});
-  if(error){alert(error.code==="23505"?"Vous avez déjà postulé.":error.message);return}
+  if(error){if(error.code==="23505"){alert("Vous avez déjà postulé à cette mission.");return}if(error.code==="23514"||/profil minimum|compléter votre profil|coordonnées.*ville.*métier/i.test(error.message||"")){showView("dashboard");$("#candidateSetup").classList.remove("hidden");msg($("#accountMessage"),"Votre candidature est bloquée : votre profil minimum doit être complété (prénom, nom, téléphone, ville et au moins un métier recherché).","error");$("#candidateSetup").scrollIntoView({behavior:"smooth",block:"start"});return}alert("Candidature impossible : "+(error.message||"erreur inconnue"));return}
   alert("Candidature envoyée !");await loadMyApplications()
 }window.applyToMission=applyToMission;
 async function loadMyApplications(){if(currentProfile?.role!=="candidate")return;const {data,error}=await db.from("applications").select("id,status,message,mission_id,missions(title,city,work_date,establishments(name,owner_id))").eq("candidate_id",currentUser.id).order("created_at",{ascending:false});if(error){$("#applicationsList").textContent=error.message;return}$("#kpiOne").textContent=String(data?.length||0);$("#applicationsList").innerHTML=data?.length?data.map(a=>`<div class="conversation"><strong>${esc(a.missions?.title)}</strong> — ${esc(a.missions?.city)}<p class="muted">Statut : ${esc(a.status)}</p><button class="btn secondary small" onclick="openConversation('${a.id}','${a.missions?.establishments?.owner_id||""}','${esc(a.missions?.establishments?.name||"Restaurant")}')">Écrire au restaurant</button></div>`).join(""):"Vous n'avez pas encore envoyé de candidature."}
