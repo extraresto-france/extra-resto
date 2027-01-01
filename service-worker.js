@@ -1,4 +1,4 @@
-const CACHE = "extraresto-shell-v3";
+const CACHE = "extraresto-shell-v4";
 const FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png?v=8", "./icon-512.png?v=8"];
 
 self.addEventListener("install", event => {
